@@ -57,6 +57,22 @@
       </ol>
       <a class="ml-ix" href="projects.html">Index of works</a>`;
     $("#main").appendChild(sec);
+    // 2026-11-29 사용자: 위에 보기 아이콘 두 개 — 가로 띠(예전 studio 띠) / 세로 목록. 고른 보기는 기억(yp-mvw)
+    const vw = D.createElement("div");
+    vw.className = "m-vw"; vw.setAttribute("role", "group"); vw.setAttribute("aria-label", "View");
+    vw.innerHTML = `<button type="button" data-v="strip" aria-label="Horizontal strip" title="Strip"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0.5" y="0.5" width="4.5" height="11"/><rect x="6.75" y="0.5" width="4.5" height="11"/><rect x="13" y="0.5" width="4.5" height="11"/></svg></button><button type="button" data-v="list" aria-label="Vertical list" title="List"><svg viewBox="0 0 18 12" aria-hidden="true"><rect x="0.5" y="0.5" width="17" height="4.5"/><rect x="0.5" y="7" width="17" height="4.5"/></svg></button>`;
+    BODY.appendChild(vw);
+    const apply = (v, save) => {
+      HTML.classList.toggle("m-strip", v === "strip");
+      if (v === "strip") HTML.classList.remove("cs-grid");
+      $$("button", vw).forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.v === v)));
+      if (save) { try { localStorage.setItem("yp-mvw", v); } catch (e) {} }
+      scrollTo(0, 0);
+      requestAnimationFrame(() => dispatchEvent(new Event("resize")));
+    };
+    let mv = "list"; try { mv = localStorage.getItem("yp-mvw") || "list"; } catch (e) {}
+    apply(mv, false);
+    vw.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) apply(b.dataset.v, true); });
   }
   if (PAGE === "lab") {
     const L = S.lab || {}, items = L.items || [];
@@ -77,7 +93,7 @@
   }
   if (PAGE === "works" || PAGE === "lab") {
     // 띠의 휠 처리(세로 스크롤 막기)는 모바일 목록에서 끄고, 첫 방문 로딩 인트로도 건너뛰어요
-    addEventListener("wheel", (e) => { if (mq.matches) e.stopImmediatePropagation(); }, { capture: true, passive: true });
+    addEventListener("wheel", (e) => { if (mq.matches && !HTML.classList.contains("m-strip")) e.stopImmediatePropagation(); }, { capture: true, passive: true });
     if (mq.matches) { const hi = $(".hi"); if (hi) hi.remove(); HTML.classList.remove("hi-on"); }
   }
 })();
