@@ -122,3 +122,9 @@
   .ml-it { cursor: pointer; }
   .ml-it:not(.ov):hover .ml-m img { scale: 1.02; }
 }
+
+/* 2026-11-29 사용자: 데스크톱 studio 세로 목록 사진은 화면 가운데로 */
+@media (min-width: 761px) {
+  .ml-l { justify-items: center; }
+  .ml-it { margin-inline: auto; }
+}
