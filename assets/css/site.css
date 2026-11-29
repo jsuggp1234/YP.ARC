@@ -2984,3 +2984,6 @@ html.zm-lock, html.zm-lock body { overflow: hidden; }
 .op-c2 { top: auto; bottom: 9svh; translate: -50% 0; color: #fff; mix-blend-mode: difference; }
 .op-sk { position: absolute; right: 16px; bottom: 14px; font-size: var(--t-xs); letter-spacing: 0.1em; color: #fff; mix-blend-mode: difference; opacity: .55; }
 html.op-on .hdr { visibility: hidden; }
+
+/* 2026-11-29 사용자: 작품 페이지 ← Works 버튼은 왼쪽 맨 아래 */
+.bk { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: var(--g4-e); translate: 0 0; }

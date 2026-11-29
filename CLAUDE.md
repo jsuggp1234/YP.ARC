@@ -198,3 +198,4 @@
 - 2026-11-29 오프닝 3차(사용자: 훨씬 더 시네마틱): 탭마다 처음 한 번(sessionStorage `yp-op`) 영화 오프닝 `.op` — 작은 크레딧 "a portfolio by Jeong Seungyeop"(자간이 좁아지며) → 작품 대표사진 9컷 흑백 몽타주(화면 가운데 작은 정사각형 — 데스크톱 min(26vw,38svh)·모바일 52vw, 천천히 다가가는 카메라, 컷이 점점 빨라짐) + 아래 크레딧 "architecture · research · tools / 2022 — 2027" → 마지막 컷이 바탕색으로 번짐 → 수평선 → 글자 트래킹 인(흐림 14px) + 카메라 1.1→1 → 상단바. 아무 데나 누르거나 키를 누르면 건너뜀. 같은 탭 재방문은 수평선부터. render.home의 CINE 블록, CSS 맨 끝 `.op`.
 - 2026-11-29(사용자): Natural Palette studio 카드 사진(`thumb`) = `cover-m.jpg`(호수·숲·건물, thumbPos 50% 62%). 예전 입구 홀 사진은 render-entrance.jpg.
 - 2026-11-29(사용자, wangeunji.xyz 참고): 모바일 studio 세로 목록 사진을 한 번 누르면 검정 반투명(55%) 덮개 위에 영어만 아주 작게 제목 9px·subtitle 7px(2줄)·종류·연도 + 오른쪽 아래 화살표 아이콘만(`.ml-ov`, `.ml-it.ov`). 버튼을 눌러야 들어가고, 사진 다른 곳·바깥을 누르면 닫힘. mobile.js·mobile.css 끝.
+- 2026-11-29(사용자): 작품 페이지 뒤로가기 `.bk`(← Works)는 화면 **왼쪽 맨 아래**에 고정(site.css 끝, mobile.css .bk). 예전 로고 아래 자리는 덮어씀.

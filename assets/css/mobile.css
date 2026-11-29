@@ -21,7 +21,7 @@
   /* 라이트/다크: 로고 바로 아래 왼쪽에 작게 */
   .hdr .m-sw { display: flex !important; position: absolute; left: var(--m-e); top: calc(env(safe-area-inset-top, 0px) + 32px); gap: 8px; font-size: 7.5px; letter-spacing: 0.02em; }
   .hdr .m-sw button { padding: 2px 0; }
-  .bk { top: 52px !important; }
+  .bk { top: auto !important; bottom: calc(14px + env(safe-area-inset-bottom, 0px)) !important; }
   .bk { left: var(--m-e) !important; }
 
   /* ---------- studio · lab: 세로 목록 ---------- */
