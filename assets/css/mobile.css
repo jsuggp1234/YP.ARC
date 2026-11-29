@@ -59,10 +59,11 @@
 /* 2026-11-29 사용자: studio 보기 아이콘 — 가로 띠 / 세로 목록 (mobile.js .m-vw, html.m-strip) */
 .m-vw { display: none; }
 @media (max-width: 760px) {
-  html.m-on .m-vw { display: flex; position: fixed; z-index: 70; right: var(--m-e); top: calc(env(safe-area-inset-top, 0px) + 30px); gap: 10px; }
-  .m-vw button { width: 22px; height: 16px; padding: 0; display: grid; place-items: center; background: none; border: 0; color: var(--ink); opacity: .3; cursor: pointer; }
-  .m-vw button[aria-pressed="true"] { opacity: 1; }
-  .m-vw svg { width: 18px; height: 12px; display: block; fill: none; stroke: currentColor; stroke-width: 1; }
+  html.m-on .m-vw { display: flex; position: fixed; z-index: 70; right: var(--m-e); top: calc(env(safe-area-inset-top, 0px) + 30px); gap: 7px; }
+  .m-vw button { width: 14px; height: 12px; padding: 0; display: grid; place-items: center; background: none; border: 0; color: var(--ink); opacity: .18; cursor: pointer; }
+  .m-vw button[aria-pressed="true"] { opacity: .5; }
+  .m-vw svg { width: 11px; height: 7.5px; display: block; fill: none; stroke: currentColor; stroke-width: 0.6; vector-effect: non-scaling-stroke; }
+  .m-vw svg rect { stroke-width: 0.5px; vector-effect: non-scaling-stroke; }
   html.m-strip body[data-page="works"] .ml { display: none !important; }
   html.m-on.m-strip body[data-page="works"] .cs { display: flex !important; padding-bottom: 28px; }
   html.m-on.m-strip body[data-page="works"] .cs-gd { display: none !important; }
