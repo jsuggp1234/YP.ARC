@@ -929,12 +929,21 @@
     measure(); placeFloor(); addEventListener("resize", () => { measure(); placeFloor(); });
     // 오프닝: 한 번 나타난 뒤로는 움직이지 않아요.
     if (CINE && !REDUCED) {
-      // 2026-11-29 사용자: 한 자씩·아래에서 차오르는 것 없이, 글자·수평선·상단바가 한 번에 부드럽게 나타나요(투명도만, 끊김 없게)
-      const o = { duration: 1400, delay: 250, easing: "cubic-bezier(0.25, 0.1, 0.25, 1)", fill: "backwards" };
-      const fade = [{ opacity: 0 }, { opacity: 1 }];
-      floor.animate(fade, o);
-      as.forEach((a) => { const gl = $(".st-gl", a); if (gl) gl.animate(fade, o); });
-      const hd = $(".hdr"); if (hd) hd.animate(fade, o);
+      // 2026-11-29 사용자(2차): 더 시네마틱하게 — 끊김 없이 한 번에 흐르는 움직임(transform·opacity만)
+      // ① 빈 흰 화면에서 수평선이 가운데부터 천천히 양옆으로 ② 글자들이 넓게 벌어진 채 옅게 나타나 가운데로 모이며(트래킹 인) 선명해지고
+      // ③ 전체가 아주 천천히 뒤로 물러나는 카메라(1.08 → 1) ④ 다 자리 잡으면 상단바가 마지막에
+      const big = innerWidth > 760, cxs = innerWidth / 2;
+      const E1 = "cubic-bezier(0.65, 0, 0.35, 1)", E2 = "cubic-bezier(0.16, 1, 0.3, 1)";
+      floor.animate([{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(0.02)", opacity: 1, offset: 0.08 }, { transform: "scaleX(1)", opacity: 1 }], { duration: 2400, delay: 300, easing: E1, fill: "backwards" });
+      tr.animate([{ transform: "translate3d(-50%, -50%, 0) scale(1.08)" }, { transform: "translate3d(-50%, -50%, 0) scale(1)" }], { duration: 4200, delay: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
+      as.forEach((a) => {
+        const gl = $(".st-gl", a); if (!gl) return;
+        const r = gl.getBoundingClientRect(), off = (r.left + r.width / 2 - cxs) * 0.32;
+        const k0 = big ? [{ transform: `translateX(${off}px)`, opacity: 0, filter: "blur(10px)" }, { transform: "translateX(0)", opacity: 1, filter: "blur(0px)" }]
+                       : [{ transform: `translateX(${off}px)`, opacity: 0 }, { transform: "translateX(0)", opacity: 1 }];
+        gl.animate(k0, { duration: 3200, delay: 1000, easing: E2, fill: "backwards" });
+      });
+      const hd = $(".hdr"); if (hd) hd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1400, delay: 3000, easing: "ease", fill: "backwards" });
     }
     let msp = 0, pmT = 0, pmx = 0, pmy = 0; // 커서 빠르기(px/s): 빠르면 놀라고, 느리면 궁금해해요
     addEventListener("pointermove", (e) => { const n = performance.now(); if (pmT) { const v = (Math.hypot(e.clientX - pmx, e.clientY - pmy) / Math.max(8, n - pmT)) * 1000; msp += (v - msp) * 0.35; } pmx = e.clientX; pmy = e.clientY; pmT = n; mx = e.clientX; my = e.clientY; last = n; }, { passive: true });
