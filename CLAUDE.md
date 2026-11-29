@@ -199,3 +199,4 @@
 - 2026-11-29(사용자): Natural Palette studio 카드 사진(`thumb`) = `cover-m.jpg`(호수·숲·건물, thumbPos 50% 62%). 예전 입구 홀 사진은 render-entrance.jpg.
 - 2026-11-29(사용자, wangeunji.xyz 참고): 모바일 studio 세로 목록 사진을 한 번 누르면 검정 반투명(55%) 덮개 위에 영어만 아주 작게 제목 9px·subtitle 7px(2줄)·종류·연도 + 오른쪽 아래 화살표 아이콘만(`.ml-ov`, `.ml-it.ov`). 버튼을 눌러야 들어가고, 사진 다른 곳·바깥을 누르면 닫힘. mobile.js·mobile.css 끝.
 - 2026-11-29(사용자): 작품 페이지 뒤로가기 `.bk`(← Works)는 화면 **왼쪽 맨 아래**에 고정(site.css 끝, mobile.css .bk). 예전 로고 아래 자리는 덮어씀.
+- 2026-11-29(사용자): 모바일 studio 세로 목록 사진 아래 제목·연도(`.ml-cap`)는 지움 — 정보는 사진을 누르면 덮개에만. 사진 사이 간격 14px.
