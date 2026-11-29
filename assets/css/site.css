@@ -2930,18 +2930,14 @@ html.sl-cine .sl-tr .st-gl { will-change: opacity; }
 .cs-gd .cs-card .media { order: 1; }
 @media (min-width: 761px) { .cs-gd { padding-top: calc(var(--hdr) + 44px); } } /* 제목이 사진 아래로 가서 첫 줄 사진이 상단바(시각)와 겹치지 않게 */
 
-/* 2026-11-29 사용자: 모바일 작품 첫 사진 — 모든 작품을 화면 높이 가득(사진 비율 그대로, 옆은 잘림) + 좌우로 밀어 보기(site.js heroPan). 사진이 맨 위, 제목은 아래 */
-.cx-pb { display: none; }
+/* 2026-11-29 사용자(2차): 모바일 작품 첫 사진 — 좌우 밀기 없이, 사진 전체가 보이면서 화면을 최대한 채우게(폭 가득·사진 비율 그대로, 너무 길면 화면 높이에 맞춤). 사진이 맨 위(상단바·Works 버튼 아래), 제목은 아래 */
+.cx-pb { display: none !important; }
 @media (max-width: 760px) {
   html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd { padding-top: 0 !important; }
-  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv { grid-column: 1 / -1 !important; grid-row: 1 !important; width: 100vw !important; margin: 0 0 0 calc(50% - 50vw) !important; padding: 0 !important; position: relative; }
-  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv > .media { position: static !important; width: auto !important; height: 100svh !important; aspect-ratio: auto !important; margin: 0 !important; background: var(--line) !important; overflow-x: auto !important; overflow-y: hidden !important; overscroll-behavior-x: contain; scrollbar-width: none; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; }
-  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv > .media::-webkit-scrollbar { display: none; }
-  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv > .media > img { width: auto !important; max-width: none !important; height: 100% !important; aspect-ratio: var(--r); object-fit: cover !important; object-position: 50% 50% !important; scale: 1 !important; transform: none !important; }
-  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv > .media > video.cx-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv { grid-column: 1 / -1 !important; grid-row: 1 !important; width: 100vw !important; margin: 0 0 0 calc(50% - 50vw) !important; padding: 84px 0 0 !important; position: relative; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv > .media { position: relative !important; width: 100% !important; height: auto !important; aspect-ratio: var(--r) !important; max-height: calc(100svh - 84px) !important; margin: 0 auto !important; background: none !important; overflow: hidden !important; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv > .media > img { width: 100% !important; max-width: none !important; height: 100% !important; object-fit: contain !important; object-position: 50% 50% !important; scale: 1 !important; transform: none !important; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv > .media > video.cx-vid { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
   html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-l, html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-lead { grid-row: auto !important; }
   html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-l { padding-top: 28px; }
-  .cx-pb { display: block; position: absolute; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); translate: -50% 0; width: 64px; height: 2px; background: rgba(255,255,255,.35); border-radius: 2px; overflow: hidden; pointer-events: none; z-index: 2; }
-  .cx-pb[hidden] { display: none; }
-  .cx-pb i { position: absolute; top: 0; bottom: 0; background: rgba(255,255,255,.95); border-radius: 2px; }
 }

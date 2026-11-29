@@ -4235,7 +4235,6 @@
         </article>`;
 
       simInit(p);
-      heroPan();
       $$("video.cx-loop").forEach((v) => { v.muted = true; v.addEventListener("playing", () => v.parentElement.classList.add("vid-on")); v.play().catch(() => {}); }); // 핀 #210: 소리 없는 반복 영상(시네마그래프)은 저절로 재생
       $$(".cx-play").forEach((b) => b.addEventListener("click", () => { // 핀 #114: 누르면 사진 위로 영상이 열리고, 다시 누르면 멈춤/재생
         const box = b.parentElement; let v = $("video.cx-vid", box);

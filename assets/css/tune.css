@@ -138,11 +138,6 @@ body[data-page="works"] #cases > div.cs-track:nth-of-type(2) > div.cs-set > a.cs
 body[data-page="works"] #cases > div.cs-track:nth-of-type(2) > div.cs-set > a.cs-card:nth-of-type(10) > div.media > div.mz > img {
   object-position: 54% 50% !important;
 }
-/* project#timteam-work · img “Tim(team) Work” */
-html[data-slug="timteam-work"] body[data-page="project"] #main > article.pg.cx > header.cx-hd.g4 > figure.cx-cv > div.media > div.mp > div.mz > img {
-  scale: 1.04 !important;
-  object-position: 50% 100% !important;
-}
 /* project#timteam-work · cx-cv */
 html[data-slug="timteam-work"] body[data-page="project"] #main > article.pg.cx > header.cx-hd.g4 > figure.cx-cv {
   overflow: hidden !important;
@@ -193,11 +188,6 @@ body[data-page="works"] #cases > div.cs-gd:nth-of-type(1) > div.cs-gd-in > a.cs-
 /* works · img “Campus Renovation J′” */
 body[data-page="works"] #cases > div.cs-gd:nth-of-type(1) > div.cs-gd-in > a.cs-card.cs-gc:nth-of-type(8) > div.media > div.mz > img {
   scale: 0.91 !important;
-}
-/* project#timteam-work · img “Tim(team) Work” */
-html[data-slug="timteam-work"] body[data-page="project"] #main > article.pg.cx > header.cx-hd.g4 > figure.cx-cv > div.media > img {
-  object-position: 50% 46% !important;
-  scale: 1.19 !important;
 }
 /* works · img “SMART PIXEL” */
 body[data-page="works"] #cases > div.cs-gd:nth-of-type(1) > div.cs-gd-in > a.cs-card.cs-gc:nth-of-type(7) > div.media > div.mz > img {
