@@ -4205,8 +4205,12 @@
         }).sort((a, b) => a.y - b.y);
         pts.forEach((p, i) => { p.ly = Math.max(p.y, i ? pts[i - 1].ly + G : 2); });
         for (let i = pts.length - 1; i >= 0; i--) { const hi = i === pts.length - 1 ? 98 : pts[i + 1].ly - G; if (pts[i].ly > hi) pts[i].ly = hi; }
-        const X = (x) => x * m * 10, E1 = m * 1000 + 8, E2 = m * 1000 + 26, E3 = m * 1000 + 34;
-        return `<svg class="ld-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">${pts.map((p) => `<path d="M${(X(p.x) + 15).toFixed(1)} ${(p.y * 10).toFixed(1)}H${E1.toFixed(1)}L${E2.toFixed(1)} ${(p.ly * 10).toFixed(1)}H${E3.toFixed(1)}"/>`).join("")}</svg>`
+        // 2026-11-29 사용자: 지시선은 번호에서 수평으로 쭉 → 끝에서 한 번만 45°(안 들어가면 60°)로 꺾어 이름표에 닿게
+        // viewBox는 가로·세로가 따로 늘어나므로 실제 화면 각도로 맞추려면 세로/가로 비율 k = 높이/폭 = m / r 를 곱해요
+        const X = (x) => x * m * 10, E3 = m * 1000 + 34, k = m / (im.r || 1), S0 = (p) => X(p.x) + 15;
+        const fits = (t) => pts.every((p) => E3 - Math.abs(p.ly - p.y) * 10 * k / t >= S0(p));
+        const tn = fits(1) ? 1 : fits(Math.sqrt(3)) ? Math.sqrt(3) : Math.sqrt(3); // tan45° = 1, tan60° = √3
+        return `<svg class="ld-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none" aria-hidden="true">${pts.map((p) => { const dx = Math.min(E3 - S0(p), Math.abs(p.ly - p.y) * 10 * k / tn); return `<path d="M${S0(p).toFixed(1)} ${(p.y * 10).toFixed(1)}H${(E3 - dx).toFixed(1)}L${E3.toFixed(1)} ${(p.ly * 10).toFixed(1)}"/>`; }).join("")}</svg>`
           + pts.map((p) => `<i class="ld-dot" style="left:${(p.x * m).toFixed(2)}%;top:${p.y}%"></i><span class="ld-lb" style="left:calc(${(m * 100).toFixed(2)}% + 3.6%);top:${p.ly.toFixed(2)}%"><b class="num">${esc(p.t)}</b>${esc(p.nm)}</span>`).join("");
       };
       // 치수선: 끝 눈금(45° 짧은 사선) + 가운데 글자. 좌표는 그림의 %
