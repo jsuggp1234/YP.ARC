@@ -4258,7 +4258,7 @@
               s.left = ci.offsetLeft + ox + x * k + "px"; s.top = ci.offsetTop + oy + y * k + "px";
               s.width = w * k + "px"; s.height = h * k + "px"; s.objectFit = "fill"; s.objectPosition = "50% 50%";
               s.scale = "1"; s.transform = "none";
-              const fade = 70 * k; // 영상 위 끝은 늘린 하늘로 부드럽게 녹아들어요
+              const fade = (p.coverMVidFade || 70) * k; // 2026-11-29: 작품별로 더 길게(눈 오는 하늘이 영상 쪽으로 천천히 녹아듦) // 영상 위 끝은 늘린 하늘로 부드럽게 녹아들어요
               s.webkitMaskImage = s.maskImage = `linear-gradient(to bottom, transparent 0, #000 ${fade}px)`;
             } else {
               s.width = ci.offsetWidth + "px"; s.height = ci.offsetHeight + "px";
@@ -4588,7 +4588,7 @@
 
   // 다크 모드: 흰 바탕 선 도면만 골라 표시(.dg) → CSS에서 색을 뒤집어 검은 바탕·흰 선으로
   // 판별: 작게 줄여 보았을 때 흰 픽셀이 많고 색이 거의 없으면 도면, 아니면 렌더 사진
-  const SKIP = ".seq-lead, .tw-lw, .pan-win, .tw-fplan, .pan-belt, .hero, #top, .wcard, .pr-body, .ab";
+  const SKIP = ".seq-lead, .tw-lw, .pan-win, .tw-fplan, .pan-belt, .hero, #top, .wcard, .pr-body, .ab, .cx-cv, .cx-hd, .ph";
   const cv = D.createElement("canvas"); cv.width = cv.height = 48;
   const cx = cv.getContext("2d", { willReadFrequently: true });
   const judge = (img) => {

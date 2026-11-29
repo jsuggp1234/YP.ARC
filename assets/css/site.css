@@ -2953,3 +2953,6 @@ html.sl-cine .sl-tr .st-gl { will-change: opacity; }
 /* 2026-11-29 사용자: 대표 영상 자동 재생(.cx-av) — 사진 위에 같은 자리로 겹치고, 재생되면 서서히 나타남 */
 .cx-cv video.cx-av { position: absolute; z-index: 1; display: block; max-width: none; opacity: 0; transition: opacity .8s ease; pointer-events: none; background: transparent; }
 .cx-cv video.cx-av.on { opacity: 1; }
+
+/* 2026-11-29 사용자: 대표사진은 다크 모드에서도 반전하지 않음 */
+:root[data-mode="dark"] .cx-cv img, :root[data-mode="dark"] .cx-cv video { filter: none !important; }

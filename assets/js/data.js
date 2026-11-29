@@ -1152,7 +1152,7 @@ const SITE = {
   {
     slug: "samgakji-residential", blurb: "용산 삼각지 타운하우스",
     title: "Share ho'US'e",
-    titleKo: "불협화음으로 짓는 주거 이야기",
+    titleKo: "삼각지 타운하우스",
     subtitle: "A housing story composed in dissonance — a village laid on the old parcels of a leftover triangle by Yongsan Station",
     type: "Housing",
     year: "2025",
@@ -1228,7 +1228,7 @@ const SITE = {
     thumb: "assets/img/samgakji-residential/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverCaption: "Guesthouse on the commercial spine",
     coverR: 2.01, // 핀 #171: Tim work처럼 화면 폭 가득(위아래 조금 잘림)
-    coverM: "assets/img/samgakji-residential/cover-m.jpg", coverMVid: [-537, 700, 2400, 1598], coverMR: 0.654, coverMX: 50, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 가로 22.4–85%에 눈 내리는 하늘 700px를 위로 늘린 판(scratchpad share-sky.py)
+    coverM: "assets/img/samgakji-residential/cover-m.jpg", coverMVid: [-537, 700, 2400, 1598], coverMVidFade: 300, coverMR: 0.654, coverMX: 50, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 가로 22.4–85%에 눈 내리는 하늘 700px를 위로 늘린 판(scratchpad share-sky.py)
     summary: "A triangular parcel left over where the railway, the main road, the army base and Yongsan Park meet. Instead of the usual apartment complex that wipes the block and turns its back, the design keeps the old parcel lines, lets the surrounding streets run on through the site, and gives each edge the program it already faces — a tower toward the high-rise west, small stacked houses toward the old lanes, and a green road through the middle that everyone may walk.",
     sections: [
       {
@@ -1532,7 +1532,7 @@ const SITE = {
   {
     "slug": "the-tree-house", "blurb": "강원도 인제군 The tree house",
     "title": "UNFURL",
-    "titleKo": "언펄(UNFURL) — 자작나무 숲의 트리하우스 키트",
+    "titleKo": "강원도 인제군 트리하우스 kit",
     "subtitle": "UNFURL — a tree house kit that hangs on a living birch and opens like a flower",
     "type": "Pavilion",
     "year": "2024",
@@ -2015,7 +2015,7 @@ const SITE = {
   {
     slug: "smart-pixel", blurb: "귀갓길을 밝히는 빛 기둥",
     title: "SMART PIXEL",
-    titleKo: "대림2동 귀갓길의 빛 기둥",
+    titleKo: "대림2동 빛기둥 파빌리온",
     subtitle: "One lit column on a 2.5 m grid — a gate, a colonnade and a pavilion for the walk home in Daerim 2-dong",
     type: "Urban",
     year: "2023",
@@ -2542,9 +2542,9 @@ const SITE = {
   },
   // 유치원 (2026-11-23 추가) — 원본: portfolio-source/유치원 프로젝트 (KG 시트 11장). 그림은 원본 벡터에서 글자·지시선 레이어를 숨기고 뽑았고, 글은 시트의 설명문을 옮겼어요. 메모: portfolio-source/_kg-work/NOTES.md
   {
-    slug: "natural-palette", blurb: "호수부터 숲까지, 유희 레이어 유치원",
+    slug: "natural-palette", blurb: "수원 장안구 일월 유치원",
     title: "Natural Palette",
-    titleKo: "호수부터 숲까지, 유희 레이어 유치원",
+    titleKo: "수원 장안구 일월 유치원",
     subtitle: "A kindergarten on the slope between the lake and the forest — six play grounds that climb from the water to the trees",
     type: "Education",
     year: "2023",
