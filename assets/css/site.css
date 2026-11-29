@@ -2987,3 +2987,14 @@ html.op-on .hdr { visibility: hidden; }
 
 /* 2026-11-29 사용자: 작품 페이지 ← Works 버튼은 왼쪽 맨 아래 */
 .bk { top: auto; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); left: var(--g4-e); translate: 0 0; }
+
+/* 2026-11-29 사용자: 데스크톱 작품 첫 사진 — 모바일처럼 화면 맨 위부터 화면 가득(폭 100vw × 높이 100svh, cover), 제목·글은 그 아래 */
+@media (min-width: 761px) {
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd { padding-top: 0 !important; display: grid !important; grid-template-columns: repeat(4, 1fr) !important; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv { grid-column: 1 / -1 !important; grid-row: 1 !important; position: relative !important; top: auto !important; width: 100vw !important; max-width: none !important; height: auto !important; margin: 0 0 0 calc(50% - 50vw) !important; padding: 0 !important; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv > .media { position: relative !important; width: 100% !important; height: 100svh !important; max-height: none !important; aspect-ratio: auto !important; margin: 0 !important; background: none !important; overflow: hidden !important; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv > .media > img { position: absolute !important; inset: 0 !important; width: 100% !important; max-width: none !important; height: 100% !important; object-fit: cover !important; object-position: var(--dx, 50%) var(--dy, 50%) !important; scale: 1 !important; transform: none !important; margin: 0 !important; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-l { grid-column: 1 / 3 !important; grid-row: 2 !important; padding-top: 40px !important; position: static !important; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-l .cx-tt { position: static !important; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-lead { grid-column: 1 / -1 !important; grid-row: 3 !important; }
+}

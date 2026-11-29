@@ -5,7 +5,7 @@
    2) studio(works)·lab: 옆으로 잘리는 띠 대신 세로 목록 */
 (() => {
   const D = document, HTML = D.documentElement, BODY = D.body;
-  const mq = matchMedia("(max-width: 760px)");
+  const mq = matchMedia("all"); // 2026-11-29 사용자: 이 심플 디자인을 데스크톱에도 — 예전 값 "(max-width: 760px)"
   const $ = (s, r = D) => r.querySelector(s), $$ = (s, r = D) => [...r.querySelectorAll(s)];
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const pad = (n) => String(n).padStart(2, "0");
