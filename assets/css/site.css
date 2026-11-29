@@ -2917,3 +2917,15 @@ html.mn-on .bk, html.sb-on .bk { opacity: 0; pointer-events: none; }
 html.sl-cine .sl-tr .sl-a { cursor: pointer; touch-action: auto; }
 html.sl-cine .sl-fl { transform-origin: 50% 50%; }
 html.sl-cine .sl-tr .st-gl { will-change: opacity; }
+
+/* 2026-11-29 사용자: 데스크톱(태블릿 포함)도 글자 전체 한 단계 작게 — 모바일은 mobile.css 값 그대로 */
+@media (min-width: 761px) {
+  :root { --t-xs: 9px; --t-s: 10px; --t-m: 11.5px; --t-l: clamp(13px, 0.95vw, 15px); --t-xl: clamp(16px, 1.4vw, 22px); --t-xxl: clamp(26px, 3.4vw, 52px); }
+  /* 첫 화면 YP. STUDIO & LAB 글자: 예전(7.6vw, 1440에서 109px)의 약 55% */
+  .sl-tr { font-size: clamp(40px, 4.2vw, 84px); }
+}
+/* 2026-11-29 사용자: studio 카드 — 번호·회색 부제 없이 제목, 옆에 작은 회색 연도. 그리드 보기에선 제목이 사진 아래 */
+.cs-lab .cs-yr { font-size: var(--t-xs); color: var(--mid); text-transform: none; letter-spacing: 0; margin-left: 6px; }
+.cs-gd .cs-card .cs-lab { order: 2; }
+.cs-gd .cs-card .media { order: 1; }
+@media (min-width: 761px) { .cs-gd { padding-top: calc(var(--hdr) + 44px); } } /* 제목이 사진 아래로 가서 첫 줄 사진이 상단바(시각)와 겹치지 않게 */
