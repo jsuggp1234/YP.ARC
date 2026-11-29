@@ -2971,3 +2971,14 @@ html.zm-lock, html.zm-lock body { overflow: hidden; }
 .zm-nx { right: 4px; top: 50%; transform: translateY(-50%); }
 .zm-f { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; gap: 12px; margin: 0; color: rgba(255,255,255,.75); font-size: var(--t-xs); pointer-events: none; }
 @media (max-width: 760px) { .zm-p, .zm-nx { top: auto; bottom: 34px; transform: none; } .zm-f { bottom: 70px; } }
+
+/* 2026-11-29 사용자(3차): 첫 화면 영화 오프닝 — 크레딧 + 작품 사진 몽타주 + 빛으로 번짐 (site.js render.home, .op) */
+.op { position: fixed; inset: 0; z-index: 9000; background: var(--st-bg, #f3f3f3); overflow: hidden; cursor: pointer; }
+.op-fr, .op-fr img { position: absolute; inset: 0; }
+.op-fr img { width: 100%; height: 100%; object-fit: cover; opacity: 0; filter: grayscale(1) contrast(1.06) brightness(1.02); will-change: transform, opacity; }
+.op-wash { position: absolute; inset: 0; background: var(--st-bg, #f3f3f3); opacity: 0; }
+.op-cr { position: absolute; left: 50%; top: 50%; translate: -50% -50%; margin: 0; text-align: center; white-space: nowrap; font-size: var(--t-xs); letter-spacing: 0.32em; text-transform: uppercase; color: var(--ink); opacity: 0; }
+.op-cr b { display: block; margin-top: 10px; font-weight: 400; font-size: var(--t-s); letter-spacing: 0.24em; }
+.op-c2 { top: auto; bottom: 9svh; translate: -50% 0; color: #fff; mix-blend-mode: difference; }
+.op-sk { position: absolute; right: 16px; bottom: 14px; font-size: var(--t-xs); letter-spacing: 0.1em; color: #fff; mix-blend-mode: difference; opacity: .55; }
+html.op-on .hdr { visibility: hidden; }

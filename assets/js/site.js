@@ -929,21 +929,56 @@
     measure(); placeFloor(); addEventListener("resize", () => { measure(); placeFloor(); });
     // 오프닝: 한 번 나타난 뒤로는 움직이지 않아요.
     if (CINE && !REDUCED) {
-      // 2026-11-29 사용자(2차): 더 시네마틱하게 — 끊김 없이 한 번에 흐르는 움직임(transform·opacity만)
-      // ① 빈 흰 화면에서 수평선이 가운데부터 천천히 양옆으로 ② 글자들이 넓게 벌어진 채 옅게 나타나 가운데로 모이며(트래킹 인) 선명해지고
-      // ③ 전체가 아주 천천히 뒤로 물러나는 카메라(1.08 → 1) ④ 다 자리 잡으면 상단바가 마지막에
-      const big = innerWidth > 760, cxs = innerWidth / 2;
+      // 2026-11-29 사용자(3차): 훨씬 더 시네마틱하게 — 영화 오프닝처럼 (탭마다 처음 한 번, yp-op)
+      // ① 흰 화면에 작은 크레딧 "a portfolio by …" ② 작품 사진 몽타주(흑백, 천천히 다가가는 카메라, 점점 빨라지는 컷) + 크레딧 두 줄
+      // ③ 마지막 컷이 하얗게 번지며 빛 속으로 사라짐 ④ 수평선이 가운데부터 그어지고 ⑤ 글자들이 흐림·벌어짐에서 모이며 선명 + 카메라가 물러남 ⑥ 상단바
+      // 아무 데나 누르거나 키를 누르면 바로 타이틀로 건너뛰어요. 같은 탭에서 다시 오면 ④부터만.
+      const big = innerWidth > 760, cxs = innerWidth / 2, anims = [];
       const E1 = "cubic-bezier(0.65, 0, 0.35, 1)", E2 = "cubic-bezier(0.16, 1, 0.3, 1)";
-      floor.animate([{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(0.02)", opacity: 1, offset: 0.08 }, { transform: "scaleX(1)", opacity: 1 }], { duration: 2400, delay: 300, easing: E1, fill: "backwards" });
-      tr.animate([{ transform: "translate3d(-50%, -50%, 0) scale(1.08)" }, { transform: "translate3d(-50%, -50%, 0) scale(1)" }], { duration: 4200, delay: 700, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" });
+      const full = !ss.get("yp-op"); ss.set("yp-op", "1");
+      const pics = PROJECTS.filter((q) => !q.draft && q.cover && !/\.svg$/.test(q.cover)).slice(0, 9);
+      const CUTS = full ? pics.length : 0;
+      // 컷 길이: 처음엔 느리게, 갈수록 빨라짐(합 ≈ 3.6초)
+      const durs = [...Array(CUTS)].map((_, i) => Math.round(720 * Math.pow(0.8, i) + 140));
+      const T0 = 1500, MONT = durs.reduce((x, y) => x + y, 0), OFF = full ? T0 + MONT + 150 : 0;
+      let op = null;
+      if (full) {
+        op = D.createElement("div"); op.className = "op"; op.setAttribute("aria-hidden", "true");
+        op.innerHTML = `<div class="op-fr">${pics.map((q) => `<img src="${esc(big ? q.cover : (q.coverM || q.cover))}" alt="" decoding="async">`).join("")}</div><i class="op-wash"></i><p class="op-cr op-c1">a portfolio by<b>${esc(SITE.owner || "")}</b></p><p class="op-cr op-c2">architecture · research · tools<b class="num">2022 — 2027</b></p><span class="op-sk">Skip</span>`;
+        BODY.appendChild(op); HTML.classList.add("op-on");
+        const ims = $$(".op-fr img", op);
+        const c1 = $(".op-c1", op), c2 = $(".op-c2", op), wash = $(".op-wash", op);
+        anims.push(c1.animate([{ opacity: 0, letterSpacing: "0.5em" }, { opacity: 1, offset: 0.3 }, { opacity: 1, offset: 0.75 }, { opacity: 0, letterSpacing: "0.32em" }], { duration: T0 + 700, delay: 150, easing: "linear", fill: "both" }));
+        let t = T0;
+        ims.forEach((im, i) => {
+          const d = durs[i], last = i === ims.length - 1;
+          // 컷: 들어올 때 짧게 겹치고(디졸브), 계속 천천히 다가감(켄 번스). 마지막 컷은 길게 다가가며 하얗게 번짐
+          anims.push(im.animate([{ opacity: 0, transform: "scale(1.16)" }, { opacity: 1, transform: "scale(1.12)", offset: 0.12 }, { opacity: 1, transform: `scale(${last ? 1.0 : 1.06})` }],
+            { duration: d + (last ? 900 : 120), delay: t, easing: "linear", fill: "both" }));
+          if (!last) anims.push(im.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, delay: t + d + 120, fill: "forwards" }));
+          t += d;
+        });
+        anims.push(c2.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none", offset: 0.25 }, { opacity: 1, offset: 0.8 }, { opacity: 0 }], { duration: MONT * 0.75, delay: T0 + MONT * 0.18, easing: "ease", fill: "both" }));
+        anims.push(wash.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900, delay: T0 + MONT - 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" }));
+        const end = op.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, delay: OFF - 200, easing: "ease", fill: "forwards" });
+        anims.push(end);
+        end.finished.then(() => { op.remove(); HTML.classList.remove("op-on"); }).catch(() => {});
+        const skip = () => {
+          removeEventListener("keydown", skip, true); op.removeEventListener("pointerdown", skip);
+          anims.forEach((an) => { try { const ct = an.currentTime || 0; if (ct < OFF - 200) an.currentTime = OFF - 200; } catch (e) {} });
+        };
+        op.addEventListener("pointerdown", skip); addEventListener("keydown", skip, true);
+      }
+      anims.push(floor.animate([{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(0.02)", opacity: 1, offset: 0.08 }, { transform: "scaleX(1)", opacity: 1 }], { duration: 2400, delay: OFF + 300, easing: E1, fill: "backwards" }));
+      anims.push(tr.animate([{ transform: "translate3d(-50%, -50%, 0) scale(1.1)" }, { transform: "translate3d(-50%, -50%, 0) scale(1)" }], { duration: 4600, delay: OFF + 600, easing: "cubic-bezier(0.22, 1, 0.36, 1)", fill: "backwards" }));
       as.forEach((a) => {
         const gl = $(".st-gl", a); if (!gl) return;
-        const r = gl.getBoundingClientRect(), off = (r.left + r.width / 2 - cxs) * 0.32;
-        const k0 = big ? [{ transform: `translateX(${off}px)`, opacity: 0, filter: "blur(10px)" }, { transform: "translateX(0)", opacity: 1, filter: "blur(0px)" }]
+        const r = gl.getBoundingClientRect(), off = (r.left + r.width / 2 - cxs) * 0.4;
+        const k0 = big ? [{ transform: `translateX(${off}px)`, opacity: 0, filter: "blur(14px)" }, { transform: "translateX(0)", opacity: 1, filter: "blur(0px)" }]
                        : [{ transform: `translateX(${off}px)`, opacity: 0 }, { transform: "translateX(0)", opacity: 1 }];
-        gl.animate(k0, { duration: 3200, delay: 1000, easing: E2, fill: "backwards" });
+        anims.push(gl.animate(k0, { duration: 3400, delay: OFF + 900, easing: E2, fill: "backwards" }));
       });
-      const hd = $(".hdr"); if (hd) hd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1400, delay: 3000, easing: "ease", fill: "backwards" });
+      const hd = $(".hdr"); if (hd) anims.push(hd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1400, delay: OFF + 3200, easing: "ease", fill: "backwards" }));
     }
     let msp = 0, pmT = 0, pmx = 0, pmy = 0; // 커서 빠르기(px/s): 빠르면 놀라고, 느리면 궁금해해요
     addEventListener("pointermove", (e) => { const n = performance.now(); if (pmT) { const v = (Math.hypot(e.clientX - pmx, e.clientY - pmy) / Math.max(8, n - pmT)) * 1000; msp += (v - msp) * 0.35; } pmx = e.clientX; pmy = e.clientY; pmT = n; mx = e.clientX; my = e.clientY; last = n; }, { passive: true });
