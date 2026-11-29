@@ -1131,7 +1131,7 @@ const SITE = {
     ],
     cover: "assets/img/modular-o-housing/cover.jpg",
     coverVideo: "assets/img/modular-o-housing/cover-hq.mp4", // 핀 #120 (원본 portfolio-source/대표사진 영상/lh영상.mp4, 1920px)
-    coverR: 1.778, coverM: "assets/img/modular-o-housing/cover-m.jpg", coverMR: 0.654, coverMX: 50, coverMVid: [-544, 380, 2400, 1350], // 2026-11-29 사용자: 모바일 첫 사진 = 가로 22.7–77% + 위 380px(소실점 따라 처마 연장 + 새 하늘) + 아래 바닥 270px (scratchpad mo-ext.py)
+    coverR: 1.778, coverMR: 0.654, coverMX: 50, // 2026-11-29 3차(사용자: 천장·바닥 생성 부자연스러움): 생성 없이 가운데 마당만 잘라 씀
     /* 2026-11-29 사용자: 모바일 첫 사진은 가운데 마당 부분만 잘라 크게(빨간 네모, 가로 17–83%) */ // 대표사진 가로/세로 (머리 배치용)
     thumb: "assets/img/modular-o-housing/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverCaption: "The courtyard under the bridges",
@@ -1548,7 +1548,7 @@ const SITE = {
     "coverFull": true, // 핀 #215: 영상 대신 대표 사진이 첫 화면을 꽉 채워요 (예전 cover-film.mp4는 핀 #215로 뺌)
     "thumb": "assets/img/the-tree-house/cover.jpg", // 핀 #351·#352: 상세 대표사진 원본 그대로(자르지 않음, 카드가 넓으면 옆까지 보여요)
     "coverCaption": "Morning on the Soyang lake — a bloomed room on its birch, curtains open to the water",
-    "coverR": 1.2217, "coverMX": 85, "coverM": "assets/img/the-tree-house/cover-m.jpg", "coverMR": 0.654, // 2026-11-29: 아래 호수 1400px 늘린 판(scratchpad th-ext.py), 가로는 cover로 잘림
+    "coverR": 1.2217, "coverMX": 92, "coverM": "assets/img/the-tree-house/cover-m.jpg", "coverMR": 0.654, // 2026-11-29 3차: 위 하늘 600px(나무 꼭대기는 비 안개 속으로 사라지게) + 아래 호수 520px(scratchpad th-ext.py), 가로는 cover로 잘림
     "summary": "A 3.6 × 2.4 m room hung on one living birch. Nothing stands on the ground: a split steel sleeve wraps the trunk, three tree bolts carry the whole room, and a helical flight lets the room climb its own tree, one turn per level. Every wall is a leaf on a hinge — a wall, an awning, a deck, a bridge, a stair or a ramp — so a few rooms on neighbouring trees join into a village without felling a tree or cutting a branch.",
     "sections": [
       {
@@ -2624,7 +2624,8 @@ const SITE = {
     "tools": "",
     "cover": "assets/img/metaverse-church/cover.jpg",
     "coverCaption": "On the axis — the scattered modules close into one cross above the water",
-    "coverR": 1.778, "coverM": "assets/img/metaverse-church/cover-m.jpg", "coverMR": 0.654, "coverMX": 50,
+    "coverR": 1.778, "coverM": "assets/img/metaverse-church/cover-m.jpg", "coverMR": 0.654, // 2026-11-29 3차: 가로 28–72% + 탑 꼭대기를 노을빛에 녹이고 위로 하늘 265px (scratchpad gen-all.py)
+    "coverMX": 50,
     "summary": "A church is a congregation, not a building. Moduleverse Church breaks the church into 15,137 one-person modules of 3 × 3 × 3 m and scatters them along an approach axis over the water. Off the axis they read as a cloud; only on the axis do they close into one cross, whose arm becomes a world-map plate where believers from every time zone meet. Every module carries an ID and a 1:1 digital twin, so the people on site and remote avatars share the same rooms in real time.",
     "sections": [
       {
