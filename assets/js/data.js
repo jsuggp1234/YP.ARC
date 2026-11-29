@@ -231,7 +231,7 @@ const SITE = {
       [3.38, 2.175, 0.22, 0.22, 0.18, 0.2]
     ],
     cover: "assets/img/re-tide/cover.jpg",
-    coverR: 0.859, coverFull: true, coverVideo: "assets/img/re-tide/cover-hq.mp4", // 핀 #219: 화면 꽉 + 재생 버튼(원본 portfolio-source/대표사진 영상/retide 영상.mp4, 1376×1600) // 대표사진 가로/세로 (머리 배치용)
+    coverR: 0.859, coverMX: 35, coverFull: true, coverVideo: "assets/img/re-tide/cover-hq.mp4", // 핀 #219: 화면 꽉 + 재생 버튼(원본 portfolio-source/대표사진 영상/retide 영상.mp4, 1376×1600) // 대표사진 가로/세로 (머리 배치용)
     thumb: "assets/img/re-tide/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverCaption: "Twelve mounds, one tissue — pavilion and lookout tower in the rain", // 대표 이미지 아래 캡션
     summary:
@@ -1544,7 +1544,7 @@ const SITE = {
     "coverFull": true, // 핀 #215: 영상 대신 대표 사진이 첫 화면을 꽉 채워요 (예전 cover-film.mp4는 핀 #215로 뺌)
     "thumb": "assets/img/the-tree-house/cover.jpg", // 핀 #351·#352: 상세 대표사진 원본 그대로(자르지 않음, 카드가 넓으면 옆까지 보여요)
     "coverCaption": "Morning on the Soyang lake — a bloomed room on its birch, curtains open to the water",
-    "coverR": 1.2217,
+    "coverR": 1.2217, "coverMX": 74,
     "summary": "A 3.6 × 2.4 m room hung on one living birch. Nothing stands on the ground: a split steel sleeve wraps the trunk, three tree bolts carry the whole room, and a helical flight lets the room climb its own tree, one turn per level. Every wall is a leaf on a hinge — a wall, an awning, a deck, a bridge, a stair or a ramp — so a few rooms on neighbouring trees join into a village without felling a tree or cutting a branch.",
     "sections": [
       {

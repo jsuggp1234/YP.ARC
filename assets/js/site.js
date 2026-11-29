@@ -4124,6 +4124,21 @@
     // 뒤로 가기로 다시 돌아오면(bfcache) 페이지를 제자리로
     addEventListener("pageshow", () => { root.classList.remove("sb-on", "sb-go"); set(0); if (lenis) lenis.start(); });
   };
+  // 2026-11-29 사용자: 모바일에서 작품 첫 사진은 화면 높이 가득(사진 비율 그대로라 옆이 잘려요) → 좌우로 밀어 잘린 부분을 봐요.
+  // 처음 위치는 data.js의 coverMX(가로 %, 없으면 가운데). 아래 가운데 작은 막대가 지금 보는 위치를 알려 줘요.
+  function heroPan() {
+    const hd = $(".cx-hd"), m = hd && $(".cx-cv .media", hd); if (!m) return;
+    const mq = matchMedia("(max-width: 760px)");
+    const bar = document.createElement("div"); bar.className = "cx-pb"; bar.innerHTML = "<i></i>"; bar.setAttribute("aria-hidden", "true");
+    m.parentElement.appendChild(bar);
+    const th = bar.firstChild;
+    const upd = () => { const max = m.scrollWidth - m.clientWidth; bar.hidden = !mq.matches || max < 4; if (bar.hidden) return; const k = m.clientWidth / m.scrollWidth; th.style.width = k * 100 + "%"; th.style.left = (max ? m.scrollLeft / max : 0) * (1 - k) * 100 + "%"; };
+    const place = () => { if (!mq.matches) { m.scrollLeft = 0; upd(); return; } const max = m.scrollWidth - m.clientWidth; m.scrollLeft = max * (parseFloat(hd.dataset.px) || 50) / 100; upd(); };
+    m.addEventListener("scroll", upd, { passive: true });
+    const im = $("img", m); if (im && !im.complete) im.addEventListener("load", place, { once: true });
+    place(); addEventListener("resize", place); mq.addEventListener?.("change", place);
+  }
+
   render.project = () => {
     const draw = () => {
       if (hasGsap) ScrollTrigger.getAll().forEach((t) => t.kill());
@@ -4175,7 +4190,7 @@
       const title = words(p.title);
       $("#main").innerHTML = `
         <article class="pg cx">
-          <header class="cx-hd g4 ${p.coverWide || (p.coverR || 0.8) >= 1.2 ? "cx-w" : "cx-t"}${p.coverFull ? " cx-full" : ""}" style="--r:${p.coverR || 0.8}">
+          <header class="cx-hd g4 ${p.coverWide || (p.coverR || 0.8) >= 1.2 ? "cx-w" : "cx-t"}${p.coverFull ? " cx-full" : ""}" style="--r:${p.coverR || 0.8}" data-px="${esc(String(p.coverMX ?? 50))}">
             <div class="cx-l">
               <div class="cx-tt">
                 <h1 class="cx-h">${esc(p.title)}</h1>
@@ -4220,6 +4235,7 @@
         </article>`;
 
       simInit(p);
+      heroPan();
       $$("video.cx-loop").forEach((v) => { v.muted = true; v.addEventListener("playing", () => v.parentElement.classList.add("vid-on")); v.play().catch(() => {}); }); // 핀 #210: 소리 없는 반복 영상(시네마그래프)은 저절로 재생
       $$(".cx-play").forEach((b) => b.addEventListener("click", () => { // 핀 #114: 누르면 사진 위로 영상이 열리고, 다시 누르면 멈춤/재생
         const box = b.parentElement; let v = $("video.cx-vid", box);
