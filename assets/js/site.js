@@ -948,7 +948,7 @@
         BODY.appendChild(op); HTML.classList.add("op-on");
         const ims = $$(".op-fr img", op);
         const c1 = $(".op-c1", op), c2 = $(".op-c2", op), wash = $(".op-wash", op);
-        anims.push(c1.animate([{ opacity: 0, letterSpacing: "0.5em" }, { opacity: 1, offset: 0.3 }, { opacity: 1, offset: 0.75 }, { opacity: 0, letterSpacing: "0.32em" }], { duration: T0 + 700, delay: 150, easing: "linear", fill: "both" }));
+        anims.push(c1.animate([{ opacity: 0, letterSpacing: "0.5em" }, { opacity: 1, offset: 0.3 }, { opacity: 1, offset: 0.75 }, { opacity: 0, letterSpacing: "0.32em" }], { duration: T0 - 50, delay: 150, easing: "linear", fill: "both" }));
         let t = T0;
         ims.forEach((im, i) => {
           const d = durs[i], last = i === ims.length - 1;
