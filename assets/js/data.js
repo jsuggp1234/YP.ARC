@@ -1130,7 +1130,7 @@ const SITE = {
     ],
     cover: "assets/img/modular-o-housing/cover.jpg",
     coverVideo: "assets/img/modular-o-housing/cover-hq.mp4", // 핀 #120 (원본 portfolio-source/대표사진 영상/lh영상.mp4, 1920px)
-    coverR: 1.778, // 대표사진 가로/세로 (머리 배치용)
+    coverR: 1.778, coverMR: 1.16, coverMX: 50, /* 2026-11-29 사용자: 모바일 첫 사진은 가운데 마당 부분만 잘라 크게(빨간 네모, 가로 17–83%) */ // 대표사진 가로/세로 (머리 배치용)
     thumb: "assets/img/modular-o-housing/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverCaption: "The courtyard under the bridges",
     summary:
