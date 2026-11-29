@@ -927,17 +927,14 @@
     const floor = document.createElement("i"); floor.className = "sl-fl"; floor.setAttribute("aria-hidden", "true"); nav.prepend(floor);
     const placeFloor = () => { const g = geo[0]; if (g) floor.style.top = g.by - g.fs * 0.2 + "px"; }; // 글자 상자 아래 0.2em = 글자 발끝(기준선)
     measure(); placeFloor(); addEventListener("resize", () => { measure(); placeFloor(); });
-    // 시네마틱 오프닝: 화면이 잠깐 비어 있다가 → 수평선이 가운데에서 양옆으로 그어지고 → 글자가 수평선 아래에서
-    // 한 자씩 천천히 떠올라 제자리에 묵직하게 멈춰요(튀지 않음, 흐림 → 선명). 그 뒤로는 움직이지 않아요.
+    // 오프닝: 한 번 나타난 뒤로는 움직이지 않아요.
     if (CINE && !REDUCED) {
-      const E = "cubic-bezier(0.76, 0, 0.24, 1)", E2 = "cubic-bezier(0.16, 1, 0.3, 1)", T0 = 450;
-      floor.animate([{ transform: "scaleX(0)", opacity: 0 }, { transform: "scaleX(1)", opacity: 1 }], { duration: 1600, delay: T0, easing: E, fill: "backwards" });
-      as.forEach((a, j) => {
-        const g = $(".sl-g", a), gl = $(".st-gl", a), d = T0 + 900 + j * 130;
-        g.animate([{ clipPath: "inset(-40% -30% 0.2em -30%)" }, { clipPath: "inset(-40% -30% 0.2em -30%)" }], { duration: 2100, delay: d, fill: "backwards" }); // 수평선(글자 발끝) 아래는 가려서, 수평선에서 떠오르듯
-        gl.animate([{ transform: "translateY(0.55em)", filter: "blur(10px)", opacity: 0 }, { transform: "translateY(0.06em)", filter: "blur(1px)", opacity: 1, offset: 0.78 }, { transform: "translateY(0)", filter: "blur(0)", opacity: 1 }], { duration: 2100, delay: d, easing: E2, fill: "backwards" });
-      });
-      const hd = $(".hdr"); if (hd) hd.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 1200, delay: T0 + 900 + as.length * 130 + 1100, easing: "ease", fill: "backwards" });
+      // 2026-11-29 사용자: 한 자씩·아래에서 차오르는 것 없이, 글자·수평선·상단바가 한 번에 부드럽게 나타나요(투명도만, 끊김 없게)
+      const o = { duration: 1400, delay: 250, easing: "cubic-bezier(0.25, 0.1, 0.25, 1)", fill: "backwards" };
+      const fade = [{ opacity: 0 }, { opacity: 1 }];
+      floor.animate(fade, o);
+      as.forEach((a) => { const gl = $(".st-gl", a); if (gl) gl.animate(fade, o); });
+      const hd = $(".hdr"); if (hd) hd.animate(fade, o);
     }
     let msp = 0, pmT = 0, pmx = 0, pmy = 0; // 커서 빠르기(px/s): 빠르면 놀라고, 느리면 궁금해해요
     addEventListener("pointermove", (e) => { const n = performance.now(); if (pmT) { const v = (Math.hypot(e.clientX - pmx, e.clientY - pmy) / Math.max(8, n - pmT)) * 1000; msp += (v - msp) * 0.35; } pmx = e.clientX; pmy = e.clientY; pmT = n; mx = e.clientX; my = e.clientY; last = n; }, { passive: true });

@@ -2916,4 +2916,4 @@ html.mn-on .bk, html.sb-on .bk { opacity: 0; pointer-events: none; }
 /* 2026-11-27 사용자: 첫 화면 글자는 움직이지 않고 시네마틱 오프닝으로 한 번 등장 (html.sl-cine) */
 html.sl-cine .sl-tr .sl-a { cursor: pointer; touch-action: auto; }
 html.sl-cine .sl-fl { transform-origin: 50% 50%; }
-html.sl-cine .sl-tr .st-gl { will-change: transform, filter; }
+html.sl-cine .sl-tr .st-gl { will-change: opacity; }
