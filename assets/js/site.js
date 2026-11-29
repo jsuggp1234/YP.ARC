@@ -4200,7 +4200,7 @@
                 </div>
               </div>
             </div>
-            <figure class="cx-cv"><div class="media">${cover(p, 2400, Math.round(2400 / (p.coverR || 0.8)))}${p.coverVideo ? `<button type="button" class="cx-play" data-vid="${esc(p.coverVideo)}"${p.coverVideoOnce ? " data-once" : ""} aria-label="Play film"><i aria-hidden="true"></i><span>Play film</span></button>` : ""}${p.coverLoop && !REDUCED ? `<video class="cx-vid cx-loop" src="${esc(p.coverLoop)}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>` : ""}</div></figure>
+            <figure class="cx-cv"><div class="media">${cover(p, 2400, Math.round(2400 / (p.coverR || 0.8)))}${p.coverVideo && REDUCED ? `<button type="button" class="cx-play" data-vid="${esc(p.coverVideo)}"${p.coverVideoOnce ? " data-once" : ""} aria-label="Play film"><i aria-hidden="true"></i><span>Play film</span></button>` : ""}${p.coverLoop && !REDUCED ? `<video class="cx-vid cx-loop" src="${esc(p.coverLoop)}" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>` : ""}</div></figure>
             <div class="cx-lead">
               <p class="cx-big">${esc(p.summary)}</p>
               <dl class="pj-facts cx-facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
@@ -4236,6 +4236,44 @@
 
       simInit(p);
       if (p.coverM && matchMedia("(max-width: 760px)").matches) { const ci = $(".cx-hd .cx-cv .media > img"); if (ci) { ci.removeAttribute("srcset"); ci.src = p.coverM; ci.loading = "eager"; } } // 2026-11-29: 모바일 전용 대표사진(하늘 늘린 판)
+      // 2026-11-29 사용자: 대표 영상은 버튼 없이 저절로 반복 재생. 사진과 같은 자리에 딱 맞춰 겹치고, 재생이 시작되면 서서히 나타나요.
+      // 모바일 전용 사진(coverM, 하늘을 늘린 판)일 때는 coverMVid = 그 사진 픽셀 좌표에서 원래 사진(=영상 화면)이 놓인 자리 [x, y, 폭, 높이]
+      if (p.coverVideo && !REDUCED) {
+        const ci = $(".cx-hd .cx-cv .media img");
+        if (ci) {
+          const host = ci.parentElement, mob = !!(p.coverM && p.coverMVid && matchMedia("(max-width: 760px)").matches);
+          const v = document.createElement("video");
+          Object.assign(v, { src: p.coverVideo, muted: true, loop: true, playsInline: true, autoplay: true, preload: "auto", className: "cx-av" });
+          v.setAttribute("playsinline", ""); v.setAttribute("muted", ""); v.setAttribute("aria-hidden", "true");
+          host.style.overflow = "hidden"; if (getComputedStyle(host).position === "static") host.style.position = "relative";
+          host.insertBefore(v, ci.nextSibling);
+          const fit = () => {
+            const s = v.style, cs = getComputedStyle(ci);
+            s.left = ci.offsetLeft + "px"; s.top = ci.offsetTop + "px";
+            if (mob && ci.naturalWidth) {
+              // 사진이 상자 안에서 cover로 그려진 배율·시작점을 계산해 영상 자리를 정해요
+              const bw = ci.offsetWidth, bh = ci.offsetHeight, nw = ci.naturalWidth, nh = ci.naturalHeight, k = Math.max(bw / nw, bh / nh);
+              const op = cs.objectPosition.split(" "), fx = parseFloat(op[0]) / 100 || 0.5, fy = parseFloat(op[1]) / 100 || 0.5;
+              const ox = (bw - nw * k) * fx, oy = (bh - nh * k) * fy, [x, y, w, h] = p.coverMVid;
+              s.left = ci.offsetLeft + ox + x * k + "px"; s.top = ci.offsetTop + oy + y * k + "px";
+              s.width = w * k + "px"; s.height = h * k + "px"; s.objectFit = "fill"; s.objectPosition = "50% 50%";
+              s.scale = "1"; s.transform = "none";
+              const fade = 70 * k; // 영상 위 끝은 늘린 하늘로 부드럽게 녹아들어요
+              s.webkitMaskImage = s.maskImage = `linear-gradient(to bottom, transparent 0, #000 ${fade}px)`;
+            } else {
+              s.width = ci.offsetWidth + "px"; s.height = ci.offsetHeight + "px";
+              s.objectFit = cs.objectFit === "fill" ? "cover" : cs.objectFit; s.objectPosition = cs.objectPosition;
+              s.scale = cs.scale; s.transform = cs.transform; s.transformOrigin = cs.transformOrigin;
+              s.webkitMaskImage = s.maskImage = "none";
+            }
+          };
+          fit(); ci.addEventListener("load", fit); addEventListener("resize", fit); v.addEventListener("loadedmetadata", fit);
+          v.addEventListener("playing", () => { fit(); v.classList.add("on"); });
+          // 화면 밖이면 멈춰서 배터리·데이터 아껴요
+          new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); })).observe(host);
+          v.play().catch(() => {});
+        }
+      }
       $$("video.cx-loop").forEach((v) => { v.muted = true; v.addEventListener("playing", () => v.parentElement.classList.add("vid-on")); v.play().catch(() => {}); }); // 핀 #210: 소리 없는 반복 영상(시네마그래프)은 저절로 재생
       $$(".cx-play").forEach((b) => b.addEventListener("click", () => { // 핀 #114: 누르면 사진 위로 영상이 열리고, 다시 누르면 멈춤/재생
         const box = b.parentElement; let v = $("video.cx-vid", box);

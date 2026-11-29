@@ -528,7 +528,7 @@ const SITE = {
     coverVideo: "assets/img/motorism/cover-hq.mp4", // 핀 #95 (원본 portfolio-source/대표사진 영상/모토리즘 영상.mp4)
     thumb: "assets/img/motorism/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverR: 2.034,
-    coverM: "assets/img/motorism/cover-m.jpg", coverMR: 0.8635, coverMX: 50, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 왼쪽 그릇 건물 부분(가로 8.2–64.3%)에 하늘을 위로 380px 늘린 판(scratchpad prnd-sky.py), 상단바 뒤 화면 맨 위부터
+    coverM: "assets/img/motorism/cover-m.jpg", coverMVid: [-196, 380, 2400, 1180], coverMR: 0.8635, coverMX: 50, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 왼쪽 그릇 건물 부분(가로 8.2–64.3%)에 하늘을 위로 380px 늘린 판(scratchpad prnd-sky.py), 상단바 뒤 화면 맨 위부터
     coverPos: "28% 50%", // 잘려 보일 때 사진의 어느 부분을 보여줄지 (가로% 세로%) — 작을수록 사진이 오른쪽으로 밀려 왼쪽이 더 보여요
     coverCaption: "Stacked bowls on trumpet columns, from Yeonmujang-gil",
     summary:
@@ -1226,7 +1226,7 @@ const SITE = {
     thumb: "assets/img/samgakji-residential/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverCaption: "Guesthouse on the commercial spine",
     coverR: 2.01, // 핀 #171: Tim work처럼 화면 폭 가득(위아래 조금 잘림)
-    coverM: "assets/img/samgakji-residential/cover-m.jpg", coverMR: 0.654, coverMX: 50, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 가로 22.4–85%에 눈 내리는 하늘 700px를 위로 늘린 판(scratchpad share-sky.py)
+    coverM: "assets/img/samgakji-residential/cover-m.jpg", coverMVid: [-537, 700, 2400, 1598], coverMR: 0.654, coverMX: 50, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 가로 22.4–85%에 눈 내리는 하늘 700px를 위로 늘린 판(scratchpad share-sky.py)
     summary: "A triangular parcel left over where the railway, the main road, the army base and Yongsan Park meet. Instead of the usual apartment complex that wipes the block and turns its back, the design keeps the old parcel lines, lets the surrounding streets run on through the site, and gives each edge the program it already faces — a tower toward the high-rise west, small stacked houses toward the old lanes, and a green road through the middle that everyone may walk.",
     sections: [
       {
