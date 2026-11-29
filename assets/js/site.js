@@ -935,7 +935,7 @@
       // 아무 데나 누르거나 키를 누르면 바로 타이틀로 건너뛰어요. 같은 탭에서 다시 오면 ④부터만.
       const big = innerWidth > 760, cxs = innerWidth / 2, anims = [];
       const E1 = "cubic-bezier(0.65, 0, 0.35, 1)", E2 = "cubic-bezier(0.16, 1, 0.3, 1)";
-      const full = !ss.get("yp-op"); ss.set("yp-op", "1");
+      const full = true; // 2026-11-29 사용자: 첫 화면에 들어올 때마다(새로고침 포함) 몽타주
       const pics = PROJECTS.filter((q) => !q.draft && q.cover && !/\.svg$/.test(q.cover)).slice(0, 9);
       const CUTS = full ? pics.length : 0;
       // 컷 길이: 처음엔 느리게, 갈수록 빨라짐(합 ≈ 3.6초)
