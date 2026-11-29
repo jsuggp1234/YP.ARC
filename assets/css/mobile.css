@@ -50,3 +50,8 @@
   .ml-row.soon { color: var(--soft); }
   .lb-note { display: none !important; }
 }
+
+/* 2026-11-29 사용자: 모바일 Works 목록의 Tim(team) Work 사진은 아래(모자 쓴 사람·길, 진입부)가 보이게 */
+@media (max-width: 760px) {
+  .ml-it[href$="#timteam-work"] .ml-m img, .ml-it[href$="#timteam-work"] .ml-m video { object-position: 50% 88% !important; }
+}
