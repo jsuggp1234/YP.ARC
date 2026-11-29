@@ -231,7 +231,8 @@ const SITE = {
       [3.38, 2.175, 0.22, 0.22, 0.18, 0.2]
     ],
     cover: "assets/img/re-tide/cover.jpg",
-    coverR: 0.859, coverMX: 35, coverFull: true, coverVideo: "assets/img/re-tide/cover-hq.mp4", // 핀 #219: 화면 꽉 + 재생 버튼(원본 portfolio-source/대표사진 영상/retide 영상.mp4, 1376×1600) // 대표사진 가로/세로 (머리 배치용)
+    coverR: 0.859, coverMX: 50, coverFull: true, coverM: "assets/img/re-tide/cover-m.jpg", coverMR: 0.6287, coverMTop: true, coverMVid: [0, 430, 2062, 2400], // 2026-11-29 사용자: 모바일 첫 사진 = 위 하늘 430px + 아래 바다 450px 늘린 판(scratchpad rt-ext.py)
+    coverVideo: "assets/img/re-tide/cover-hq.mp4", // 핀 #219: 화면 꽉 + 재생 버튼(원본 portfolio-source/대표사진 영상/retide 영상.mp4, 1376×1600) // 대표사진 가로/세로 (머리 배치용)
     thumb: "assets/img/re-tide/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverCaption: "Twelve mounds, one tissue — pavilion and lookout tower in the rain", // 대표 이미지 아래 캡션
     summary:
@@ -528,7 +529,7 @@ const SITE = {
     coverVideo: "assets/img/motorism/cover-hq.mp4", // 핀 #95 (원본 portfolio-source/대표사진 영상/모토리즘 영상.mp4)
     thumb: "assets/img/motorism/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverR: 2.034,
-    coverM: "assets/img/motorism/cover-m.jpg", coverMVid: [-196, 380, 2400, 1180], coverMR: 0.8635, coverMX: 50, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 왼쪽 그릇 건물 부분(가로 8.2–64.3%)에 하늘을 위로 380px 늘린 판(scratchpad prnd-sky.py), 상단바 뒤 화면 맨 위부터
+    coverM: "assets/img/motorism/cover-m.jpg", coverMVid: [-386, 800, 2400, 1180], coverMR: 0.5404, coverMX: 50, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 왼쪽 그릇 건물 부분(가로 8.2–64.3%)에 하늘을 위로 380px 늘린 판(scratchpad prnd-sky.py), 상단바 뒤 화면 맨 위부터
     coverPos: "28% 50%", // 잘려 보일 때 사진의 어느 부분을 보여줄지 (가로% 세로%) — 작을수록 사진이 오른쪽으로 밀려 왼쪽이 더 보여요
     coverCaption: "Stacked bowls on trumpet columns, from Yeonmujang-gil",
     summary:
@@ -777,7 +778,7 @@ const SITE = {
     ],
     cover: "assets/img/timteam-work/night-exterior.jpg", // 2026-11-29 사용자: 대표사진 = Exterior at night (예전: exterior-arcade-rain.jpg 핀 #99) (예전: cover-tower.jpg 핀 #41)
     // coverVideo: "assets/img/timteam-work/cover-hq.mp4", // 핀 #72 (원본 portfolio-source/대표사진 영상/목조 오피스 영상.mp4) — 핀 #99로 사진으로 바꿈
-    coverR: 0.635, // 대표사진 가로/세로 (머리 배치용)
+    coverR: 0.635, coverMTop: true, // 대표사진 가로/세로 (머리 배치용). 2026-11-29 사용자: 모바일은 상단바 뒤 화면 맨 위부터
     thumb: "assets/img/timteam-work/cover.jpg",
     thumb: "assets/img/timteam-work/card-frame.jpg", // 카드·목록에 쓰는 이미지 (상세 페이지 맨 위는 cover)
     coverCaption: "Exterior at night",
