@@ -2943,3 +2943,9 @@ html.sl-cine .sl-tr .st-gl { will-change: opacity; }
   html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-l, html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-lead { grid-row: auto !important; }
   html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-l { padding-top: 28px; }
 }
+
+/* 2026-11-29 사용자: coverMTop 작품(PRND)은 모바일에서 사진이 화면 맨 위(상단바·Works 버튼 뒤)부터 시작 */
+@media (max-width: 760px) {
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd.cx-mtop > .cx-cv { padding-top: 0 !important; }
+  html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd.cx-mtop > .cx-cv > .media { max-height: 100svh !important; }
+}

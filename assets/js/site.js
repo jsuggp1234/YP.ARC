@@ -4190,7 +4190,7 @@
       const title = words(p.title);
       $("#main").innerHTML = `
         <article class="pg cx">
-          <header class="cx-hd g4 ${p.coverWide || (p.coverR || 0.8) >= 1.2 ? "cx-w" : "cx-t"}${p.coverFull ? " cx-full" : ""}" style="--r:${p.coverR || 0.8}${p.coverMR ? `;--mr:${p.coverMR};--mx:${p.coverMX ?? 50}%` : ""}" data-px="${esc(String(p.coverMX ?? 50))}">
+          <header class="cx-hd g4 ${p.coverWide || (p.coverR || 0.8) >= 1.2 ? "cx-w" : "cx-t"}${p.coverFull ? " cx-full" : ""}${p.coverMTop ? " cx-mtop" : ""}" style="--r:${p.coverR || 0.8}${p.coverMR ? `;--mr:${p.coverMR};--mx:${p.coverMX ?? 50}%` : ""}" data-px="${esc(String(p.coverMX ?? 50))}">
             <div class="cx-l">
               <div class="cx-tt">
                 <h1 class="cx-h">${esc(p.title)}</h1>
@@ -4235,6 +4235,7 @@
         </article>`;
 
       simInit(p);
+      if (p.coverM && matchMedia("(max-width: 760px)").matches) { const ci = $(".cx-hd .cx-cv .media > img"); if (ci) { ci.removeAttribute("srcset"); ci.src = p.coverM; ci.loading = "eager"; } } // 2026-11-29: 모바일 전용 대표사진(하늘 늘린 판)
       $$("video.cx-loop").forEach((v) => { v.muted = true; v.addEventListener("playing", () => v.parentElement.classList.add("vid-on")); v.play().catch(() => {}); }); // 핀 #210: 소리 없는 반복 영상(시네마그래프)은 저절로 재생
       $$(".cx-play").forEach((b) => b.addEventListener("click", () => { // 핀 #114: 누르면 사진 위로 영상이 열리고, 다시 누르면 멈춤/재생
         const box = b.parentElement; let v = $("video.cx-vid", box);
