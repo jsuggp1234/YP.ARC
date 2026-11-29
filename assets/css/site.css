@@ -2956,3 +2956,18 @@ html.sl-cine .sl-tr .st-gl { will-change: opacity; }
 
 /* 2026-11-29 사용자: 대표사진은 다크 모드에서도 반전하지 않음 */
 :root[data-mode="dark"] .cx-cv img, :root[data-mode="dark"] .cx-cv video { filter: none !important; }
+
+/* 2026-11-29 사용자: 렌더 장면 크게 보기(전체화면) */
+.scn img.zm-ok { cursor: zoom-in; }
+html.zm-lock, html.zm-lock body { overflow: hidden; }
+.zm { position: fixed; inset: 0; z-index: 9999; background: #000; display: flex; align-items: center; justify-content: center; opacity: 0; transition: opacity .3s; cursor: zoom-out; }
+.zm.on { opacity: 1; }
+.zm-im { max-width: 100vw; max-height: 100svh; width: auto; height: auto; object-fit: contain; cursor: default; user-select: none; -webkit-user-drag: none; }
+.zm button { position: absolute; background: none; border: 0; color: #fff; font: inherit; font-size: 22px; line-height: 1; padding: 14px 18px; cursor: pointer; opacity: .75; }
+.zm button:hover, .zm button:focus-visible { opacity: 1; }
+.zm-x { top: 8px; right: 8px; font-size: 30px !important; }
+.zm button:focus:not(:focus-visible) { outline: none; }
+.zm-p { left: 4px; top: 50%; transform: translateY(-50%); }
+.zm-nx { right: 4px; top: 50%; transform: translateY(-50%); }
+.zm-f { position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; justify-content: space-between; gap: 12px; margin: 0; color: rgba(255,255,255,.75); font-size: var(--t-xs); pointer-events: none; }
+@media (max-width: 760px) { .zm-p, .zm-nx { top: auto; bottom: 34px; transform: none; } .zm-f { bottom: 70px; } }

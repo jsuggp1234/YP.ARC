@@ -4235,6 +4235,37 @@
         </article>`;
 
       simInit(p);
+      // 2026-11-29 사용자: 작품 끝 렌더 장면(.scn)을 누르면 화면 전체로 크게 — ← → / 밀기로 넘기고 Esc·×·바탕 누르기로 닫기
+      (() => {
+        const imgs = [...document.querySelectorAll(".pg.cx .scn img")];
+        if (!imgs.length) return;
+        let box = null, at = 0, x0 = null;
+        const cap = (im) => { const f = im.closest("figure"); const c = f && f.querySelector("figcaption"); return c ? c.textContent.trim() : (im.alt || ""); };
+        const show = (i) => {
+          at = (i + imgs.length) % imgs.length;
+          const im = imgs[at], big = box.querySelector(".zm-im");
+          big.src = im.currentSrc || im.src; big.alt = im.alt || "";
+          box.querySelector(".zm-c").textContent = cap(im);
+          box.querySelector(".zm-n").textContent = `${String(at + 1).padStart(2, "0")} / ${String(imgs.length).padStart(2, "0")}`;
+        };
+        const close = () => { if (!box) return; box.classList.remove("on"); document.documentElement.classList.remove("zm-lock"); const b = box; box = null; setTimeout(() => b.remove(), 300); D.removeEventListener("keydown", key); };
+        const key = (e) => { if (e.key === "Escape") close(); else if (e.key === "ArrowRight") show(at + 1); else if (e.key === "ArrowLeft") show(at - 1); };
+        const open = (i) => {
+          box = document.createElement("div"); box.className = "zm"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+          box.innerHTML = `<img class="zm-im" alt="" decoding="async"><button type="button" class="zm-x" aria-label="Close">×</button>${imgs.length > 1 ? '<button type="button" class="zm-p" aria-label="Previous">←</button><button type="button" class="zm-nx" aria-label="Next">→</button>' : ""}<p class="zm-f"><span class="zm-c"></span><span class="zm-n num"></span></p>`;
+          document.body.appendChild(box); document.documentElement.classList.add("zm-lock");
+          show(i); requestAnimationFrame(() => box && box.classList.add("on"));
+          box.addEventListener("click", (e) => {
+            if (e.target.closest(".zm-p")) show(at - 1); else if (e.target.closest(".zm-nx")) show(at + 1);
+            else if (e.target.closest(".zm-x") || !e.target.closest(".zm-im")) close();
+          });
+          box.addEventListener("touchstart", (e) => { x0 = e.touches[0].clientX; }, { passive: true });
+          box.addEventListener("touchend", (e) => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 40) show(at + (dx < 0 ? 1 : -1)); });
+          D.addEventListener("keydown", key);
+          box.querySelector(".zm-x").focus({ preventScroll: true });
+        };
+        imgs.forEach((im, i) => { im.classList.add("zm-ok"); im.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); open(i); }); });
+      })();
       if (p.coverM && matchMedia("(max-width: 760px)").matches) { const ci = $(".cx-hd .cx-cv .media > img"); if (ci) { ci.removeAttribute("srcset"); ci.src = p.coverM; ci.loading = "eager"; } } // 2026-11-29: 모바일 전용 대표사진(하늘 늘린 판)
       // 2026-11-29 사용자: 대표 영상은 버튼 없이 저절로 반복 재생. 사진과 같은 자리에 딱 맞춰 겹치고, 재생이 시작되면 서서히 나타나요.
       // 모바일 전용 사진(coverM, 하늘을 늘린 판)일 때는 coverMVid = 그 사진 픽셀 좌표에서 원래 사진(=영상 화면)이 놓인 자리 [x, y, 폭, 높이]
@@ -4588,11 +4619,11 @@
 
   // 다크 모드: 흰 바탕 선 도면만 골라 표시(.dg) → CSS에서 색을 뒤집어 검은 바탕·흰 선으로
   // 판별: 작게 줄여 보았을 때 흰 픽셀이 많고 색이 거의 없으면 도면, 아니면 렌더 사진
-  const SKIP = ".seq-lead, .tw-lw, .pan-win, .tw-fplan, .pan-belt, .hero, #top, .wcard, .pr-body, .ab, .cx-cv, .cx-hd, .ph";
+  const SKIP = ".seq-lead, .tw-lw, .pan-win, .tw-fplan, .pan-belt, .hero, #top, .wcard, .pr-body, .ab, .cx-cv, .cx-hd, .ph, .scn, .cx-nx";
   const cv = D.createElement("canvas"); cv.width = cv.height = 48;
   const cx = cv.getContext("2d", { willReadFrequently: true });
   const judge = (img) => {
-    if (img.dataset.dg || !img.naturalWidth || img.closest(SKIP)) return;
+    if (img.dataset.dg || !img.naturalWidth || img.closest(SKIP) || !img.closest(".cx-body")) return; // 2026-11-29 사용자: 작품 본문 도면만 반전, 목록·카드·대표 사진은 그대로
     img.dataset.dg = "0";
     try {
       cx.clearRect(0, 0, 48, 48); cx.drawImage(img, 0, 0, 48, 48);
