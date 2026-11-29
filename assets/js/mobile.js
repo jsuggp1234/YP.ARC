@@ -51,7 +51,7 @@
       </header>
       <ol class="ml-l">${list.map((p, i) => `
         <li><a class="ml-it" href="project.html#${esc(p.slug)}">
-          <div class="ml-m media">${media[i] || ""}<span class="ml-ov" aria-hidden="true"><span class="ml-ov-t">${esc(p.title)}</span><span class="ml-ov-s">${esc(p.titleKo || "")}</span><span class="ml-ov-m">${esc([p.type, p.year].filter(Boolean).join(" · "))}</span><span class="ml-go">View project <i>→</i></span></span></div>
+          <div class="ml-m media">${media[i] || ""}<span class="ml-ov" aria-hidden="true"><span class="ml-ov-t">${esc(p.title)}</span><span class="ml-ov-s">${esc(p.subtitle || "")}</span><span class="ml-ov-m">${esc([p.type, p.year].filter(Boolean).join(" · "))}</span><span class="ml-go" aria-label="View project"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14.5M10.5 1l4 4-4 4"/></svg></span></span></div>
           <div class="ml-cap"><span class="ml-t">${esc(p.title)}</span><span class="ml-y num">${esc(p.year || "")}</span></div>
         </a></li>`).join("")}
       </ol>

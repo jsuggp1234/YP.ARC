@@ -73,12 +73,14 @@
 /* 2026-11-29 사용자: studio 목록 사진을 누르면 검정 반투명 덮개 + 흰 제목·부제 + View project (mobile.js .ml-ov) */
 .ml-ov { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; gap: 2px; padding: 12px; background: rgba(0, 0, 0, 0.55); color: #fff; opacity: 0; pointer-events: none; transition: opacity .35s ease; }
 .ml-it.ov .ml-ov { opacity: 1; pointer-events: auto; }
-.ml-ov-t { font-size: 13px; line-height: 1.2; }
-.ml-ov-s { font-size: 10px; line-height: 1.35; opacity: .9; }
-.ml-ov-m { font-size: 8px; line-height: 1.4; opacity: .6; text-transform: uppercase; letter-spacing: .04em; }
-.ml-go { position: absolute; right: 12px; bottom: 12px; display: inline-flex; gap: 6px; align-items: center; padding: 7px 11px; border: 1px solid rgba(255,255,255,.7); border-radius: 999px; font-size: 9px; letter-spacing: .03em; color: #fff; }
-.ml-go i { font-style: normal; transition: translate .3s ease; }
-.ml-it.ov .ml-go i { animation: mlgo 1.4s ease-in-out infinite; }
+.ml-ov { padding: 10px; gap: 1px; }
+.ml-ov-t { font-size: 9px; line-height: 1.25; letter-spacing: .01em; }
+.ml-ov-s { font-size: 7px; line-height: 1.35; opacity: .8; padding-right: 32px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.ml-ov-m { font-size: 6.5px; line-height: 1.4; opacity: .55; text-transform: uppercase; letter-spacing: .05em; }
+.ml-go { position: absolute; right: 10px; bottom: 10px; display: block; width: 18px; height: 12px; color: #fff; }
+.ml-go svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1; vector-effect: non-scaling-stroke; }
+.ml-go::after { content: ""; position: absolute; inset: -14px; } /* 누르기 쉬운 넓은 자리 */
+.ml-it.ov .ml-go svg { animation: mlgo 1.4s ease-in-out infinite; }
 @keyframes mlgo { 50% { translate: 3px 0; } }
 .ml-m img { transition: scale .6s cubic-bezier(.16,1,.3,1); }
 .ml-it.ov .ml-m img { scale: 1.04; }
