@@ -59,7 +59,7 @@
 /* 2026-11-29 사용자: studio 보기 아이콘 — 가로 띠 / 세로 목록 (mobile.js .m-vw, html.m-strip) */
 .m-vw { display: none; }
 @media (max-width: 760px) {
-  html.m-on .m-vw { display: flex; position: fixed; z-index: 70; right: var(--m-e); top: calc(env(safe-area-inset-top, 0px) + 30px); gap: 7px; }
+  html.m-on .m-vw { display: flex; position: fixed; z-index: 70; left: var(--m-e); right: auto; top: calc(env(safe-area-inset-top, 0px) + 46px); gap: 7px; } /* 2026-11-29 사용자: Light/Dark 바로 아래 왼쪽 */
   .m-vw button { width: 14px; height: 12px; padding: 0; display: grid; place-items: center; background: none; border: 0; color: var(--ink); opacity: .18; cursor: pointer; }
   .m-vw button[aria-pressed="true"] { opacity: .5; }
   .m-vw svg { width: 11px; height: 7.5px; display: block; fill: none; stroke: currentColor; stroke-width: 0.6; vector-effect: non-scaling-stroke; }
@@ -87,3 +87,12 @@
 
 /* 2026-11-29 사용자: 목록 사진 아래 제목·연도 글자는 지움(누르면 덮개에 나와요) */
 @media (max-width: 760px) { .ml-cap { display: none !important; } .ml-l { gap: 14px; } }
+
+/* 2026-11-29 사용자: 가로 띠 보기 — 카드 이름표 없음, 누르면 목록과 같은 덮개 */
+@media (max-width: 760px) {
+  html.m-strip .cs-track .cs-card .cs-lab { display: none !important; }
+  html.m-strip .cs-track .cs-card .media .ml-ov { z-index: 3; inset: -20px; padding: 30px; } /* 사진 시차(1.15배)로 생기는 가장자리 틈까지 덮기 */
+  html.m-strip .cs-track .cs-card .media .ml-go { right: 30px; bottom: 30px; }
+  html.m-strip .cs-track .cs-card.ov .ml-ov { opacity: 1; pointer-events: auto; }
+  html.m-strip .cs-track .cs-card.ov .ml-go svg { animation: mlgo 1.4s ease-in-out infinite; }
+}

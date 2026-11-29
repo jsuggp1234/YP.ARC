@@ -68,6 +68,25 @@
       if (!was) it.classList.add("ov");
     });
     D.addEventListener("click", (e) => { if (!e.target.closest(".ml-it")) $$(".ml-it.ov", sec).forEach((x) => x.classList.remove("ov")); });
+    // 2026-11-29 사용자: 가로 띠 보기에서도 같은 덮개 — 카드 이름표는 지우고, 누르면 검정 반투명 + 영어 제목·부제 + 화살표
+    const ovHtml = (p) => `<span class="ml-ov" aria-hidden="true"><span class="ml-ov-t">${esc(p.title)}</span><span class="ml-ov-s">${esc(p.subtitle || "")}</span><span class="ml-ov-m">${esc([p.type, p.year].filter(Boolean).join(" · "))}</span><span class="ml-go" aria-label="View project"><svg viewBox="0 0 16 10" aria-hidden="true"><path d="M0 5h14.5M10.5 1l4 4-4 4"/></svg></span></span>`;
+    $$(".cs-track .cs-card").forEach((c) => {
+      const slug = (c.getAttribute("href") || "").split("#")[1], p = P.find((q) => q.slug === slug), m = $(".media", c);
+      if (p && m && !$(".ml-ov", m)) m.insertAdjacentHTML("beforeend", ovHtml(p));
+    });
+    let dn = null;
+    D.addEventListener("pointerdown", (e) => { dn = { x: e.clientX, y: e.clientY }; }, true);
+    D.addEventListener("click", (e) => {
+      if (!mq.matches || !HTML.classList.contains("m-strip")) return;
+      const c = e.target.closest(".cs-track .cs-card");
+      const close = () => $$(".cs-card.ov").forEach((x) => x.classList.remove("ov"));
+      if (!c) { close(); return; }
+      const moved = dn && Math.hypot(e.clientX - dn.x, e.clientY - dn.y) > 8;
+      if (c.classList.contains("ov") && !moved) return; // 띠에선 카드가 반쯤 화면 밖일 수 있어, 덮개가 열린 카드를 한 번 더 누르면 어디든 들어가기(원래 전환 그대로)
+      e.preventDefault(); e.stopImmediatePropagation();
+      if (moved) return;
+      const was = c.classList.contains("ov"); close(); if (!was) c.classList.add("ov");
+    }, true);
     // 2026-11-29 사용자: 위에 보기 아이콘 두 개 — 가로 띠(예전 studio 띠) / 세로 목록. 고른 보기는 기억(yp-mvw)
     const vw = D.createElement("div");
     vw.className = "m-vw"; vw.setAttribute("role", "group"); vw.setAttribute("aria-label", "View");
