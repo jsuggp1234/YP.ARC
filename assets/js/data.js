@@ -524,7 +524,7 @@ const SITE = {
       [-0.15, 1.1, 0.28, 0.5, 2.95]
     ],
     cover: "assets/img/motorism/cover.jpg",
-    coverVideo: "assets/img/motorism/cover-hq.mp4", // 핀 #95 (원본 portfolio-source/대표사진 영상/모토리즘 영상.mp4)
+    coverVideo: "assets/img/motorism/cover-hq.mp4?v=2", // 핀 #95 (원본 portfolio-source/대표사진 영상/모토리즘 영상.mp4)
     thumb: "assets/img/motorism/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverR: 2.034,
     coverM: "assets/img/motorism/cover-m.jpg", coverMVid: [-386, 800, 2400, 1180], coverMR: 0.654, coverMX: 50, coverMY: 100, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 왼쪽 그릇 건물 부분(가로 8.2–64.3%)에 하늘을 위로 380px 늘린 판(scratchpad prnd-sky.py), 상단바 뒤 화면 맨 위부터

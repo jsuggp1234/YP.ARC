@@ -4351,6 +4351,12 @@
           // 화면 밖이면 멈춰서 배터리·데이터 아껴요
           new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); })).observe(host);
           v.play().catch(() => {});
+          // 2026-11-29 사용자: 영상 있는 작품은 모두 바로 재생 — 브라우저가 첫 시도를 막으면 준비될 때·처음 만지거나 스크롤할 때 다시 틀어요
+          const kick = () => { if (v.paused) { v.muted = true; v.play().catch(() => {}); } };
+          ["loadeddata", "canplay", "canplaythrough"].forEach((ev) => v.addEventListener(ev, kick));
+          ["touchstart", "pointerdown", "scroll", "wheel", "keydown"].forEach((ev) => addEventListener(ev, kick, { once: true, passive: true }));
+          setTimeout(() => { if (v.paused && v.readyState < 2) { v.load(); kick(); } }, 2500);
+          D.addEventListener("visibilitychange", () => { if (!D.hidden) kick(); });
         }
       }
       $$("video.cx-loop").forEach((v) => { v.muted = true; v.addEventListener("playing", () => v.parentElement.classList.add("vid-on")); v.play().catch(() => {}); }); // 핀 #210: 소리 없는 반복 영상(시네마그래프)은 저절로 재생

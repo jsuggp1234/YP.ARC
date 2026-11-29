@@ -128,3 +128,8 @@
   .ml-l { justify-items: center; }
   .ml-it { margin-inline: auto; }
 }
+
+/* 2026-11-29 사용자: 데스크톱 studio 세로 목록 — 사진 사이 여백 넓게(모바일은 그대로) */
+@media (min-width: 761px) {
+  .ml-l { gap: 120px; }
+}

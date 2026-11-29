@@ -2998,3 +2998,8 @@ html.op-on .hdr { visibility: hidden; }
   html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-l .cx-tt { position: static !important; }
   html:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-lead { grid-column: 1 / -1 !important; grid-row: 3 !important; }
 }
+
+/* 2026-11-29 사용자: Tim(team) Work 데스크톱 대표사진 — 맨 아래(바닥·사람·진입부)가 보이게 */
+@media (min-width: 761px) {
+  html[data-slug="timteam-work"]:not(#_a):not(#_b) body[data-page="project"] #main > article.pg.cx > header.cx-hd > .cx-cv > .media > img { object-position: 50% 100% !important; }
+}
