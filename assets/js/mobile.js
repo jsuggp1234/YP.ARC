@@ -51,12 +51,23 @@
       </header>
       <ol class="ml-l">${list.map((p, i) => `
         <li><a class="ml-it" href="project.html#${esc(p.slug)}">
-          <div class="ml-m media">${media[i] || ""}</div>
+          <div class="ml-m media">${media[i] || ""}<span class="ml-ov" aria-hidden="true"><span class="ml-ov-t">${esc(p.title)}</span><span class="ml-ov-s">${esc(p.titleKo || "")}</span><span class="ml-ov-m">${esc([p.type, p.year].filter(Boolean).join(" · "))}</span><span class="ml-go">View project <i>→</i></span></span></div>
           <div class="ml-cap"><span class="ml-t">${esc(p.title)}</span><span class="ml-y num">${esc(p.year || "")}</span></div>
         </a></li>`).join("")}
       </ol>
       <a class="ml-ix" href="projects.html">Index of works</a>`;
     $("#main").appendChild(sec);
+    // 2026-11-29 사용자(wangeunji.xyz 참고): 사진을 한 번 누르면 검정 반투명 위에 제목·부제(흰 글씨)와 "View project →"가 떠요.
+    // 그 상태에서 View project를 누르면 작품으로 들어가고, 사진의 다른 곳을 누르면 닫혀요. 다른 사진을 누르면 그쪽으로 옮겨 가요.
+    sec.addEventListener("click", (e) => {
+      const it = e.target.closest(".ml-it"); if (!it) return;
+      if (it.classList.contains("ov") && e.target.closest(".ml-go")) return; // 들어가기
+      e.preventDefault();
+      const was = it.classList.contains("ov");
+      $$(".ml-it.ov", sec).forEach((x) => x.classList.remove("ov"));
+      if (!was) it.classList.add("ov");
+    });
+    D.addEventListener("click", (e) => { if (!e.target.closest(".ml-it")) $$(".ml-it.ov", sec).forEach((x) => x.classList.remove("ov")); });
     // 2026-11-29 사용자: 위에 보기 아이콘 두 개 — 가로 띠(예전 studio 띠) / 세로 목록. 고른 보기는 기억(yp-mvw)
     const vw = D.createElement("div");
     vw.className = "m-vw"; vw.setAttribute("role", "group"); vw.setAttribute("aria-label", "View");
