@@ -231,7 +231,7 @@ const SITE = {
       [3.38, 2.175, 0.22, 0.22, 0.18, 0.2]
     ],
     cover: "assets/img/re-tide/cover.jpg",
-    coverR: 0.859, coverMX: 50, coverFull: true, coverM: "assets/img/re-tide/cover-m.jpg", coverMR: 0.6287, coverMTop: true, coverMVid: [0, 430, 2062, 2400], // 2026-11-29 사용자: 모바일 첫 사진 = 위 하늘 430px + 아래 바다 450px 늘린 판(scratchpad rt-ext.py)
+    coverR: 0.859, coverMX: 50, coverFull: true, coverM: "assets/img/re-tide/cover-m.jpg", coverMR: 0.654, coverMTop: true, coverMVid: [0, 430, 2062, 2400], // 2026-11-29 사용자: 모바일 첫 사진 = 위 하늘 430px + 아래 바다 450px 늘린 판(scratchpad rt-ext.py)
     coverVideo: "assets/img/re-tide/cover-hq.mp4", // 핀 #219: 화면 꽉 + 재생 버튼(원본 portfolio-source/대표사진 영상/retide 영상.mp4, 1376×1600) // 대표사진 가로/세로 (머리 배치용)
     thumb: "assets/img/re-tide/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverCaption: "Twelve mounds, one tissue — pavilion and lookout tower in the rain", // 대표 이미지 아래 캡션
@@ -529,7 +529,7 @@ const SITE = {
     coverVideo: "assets/img/motorism/cover-hq.mp4", // 핀 #95 (원본 portfolio-source/대표사진 영상/모토리즘 영상.mp4)
     thumb: "assets/img/motorism/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverR: 2.034,
-    coverM: "assets/img/motorism/cover-m.jpg", coverMVid: [-386, 800, 2400, 1180], coverMR: 0.5404, coverMX: 50, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 왼쪽 그릇 건물 부분(가로 8.2–64.3%)에 하늘을 위로 380px 늘린 판(scratchpad prnd-sky.py), 상단바 뒤 화면 맨 위부터
+    coverM: "assets/img/motorism/cover-m.jpg", coverMVid: [-386, 800, 2400, 1180], coverMR: 0.654, coverMX: 50, coverMY: 100, coverMTop: true, // 2026-11-29 사용자: 모바일 첫 사진 = 왼쪽 그릇 건물 부분(가로 8.2–64.3%)에 하늘을 위로 380px 늘린 판(scratchpad prnd-sky.py), 상단바 뒤 화면 맨 위부터
     coverPos: "28% 50%", // 잘려 보일 때 사진의 어느 부분을 보여줄지 (가로% 세로%) — 작을수록 사진이 오른쪽으로 밀려 왼쪽이 더 보여요
     coverCaption: "Stacked bowls on trumpet columns, from Yeonmujang-gil",
     summary:
@@ -777,8 +777,8 @@ const SITE = {
       [1.05, 1.05, 0.4, 0.4, 0.2, 3.93]
     ],
     cover: "assets/img/timteam-work/night-exterior.jpg", // 2026-11-29 사용자: 대표사진 = Exterior at night (예전: exterior-arcade-rain.jpg 핀 #99) (예전: cover-tower.jpg 핀 #41)
-    // coverVideo: "assets/img/timteam-work/cover-hq.mp4", // 핀 #72 (원본 portfolio-source/대표사진 영상/목조 오피스 영상.mp4) — 핀 #99로 사진으로 바꿈
-    coverR: 0.635, coverMTop: true, // 대표사진 가로/세로 (머리 배치용). 2026-11-29 사용자: 모바일은 상단바 뒤 화면 맨 위부터
+    coverVideo: "assets/img/timteam-work/cover-hq.mp4", // 2026-11-29 사용자: 다시 켬(night-exterior와 같은 장면) — // 핀 #72 (원본 portfolio-source/대표사진 영상/목조 오피스 영상.mp4) — 핀 #99로 사진으로 바꿈
+    coverR: 0.635, coverMR: 0.654, coverMTop: true, // 대표사진 가로/세로 (머리 배치용). 2026-11-29 사용자: 모바일은 상단바 뒤 화면 맨 위부터
     thumb: "assets/img/timteam-work/cover.jpg",
     thumb: "assets/img/timteam-work/card-frame.jpg", // 카드·목록에 쓰는 이미지 (상세 페이지 맨 위는 cover)
     coverCaption: "Exterior at night",
@@ -1131,7 +1131,8 @@ const SITE = {
     ],
     cover: "assets/img/modular-o-housing/cover.jpg",
     coverVideo: "assets/img/modular-o-housing/cover-hq.mp4", // 핀 #120 (원본 portfolio-source/대표사진 영상/lh영상.mp4, 1920px)
-    coverR: 1.778, coverMR: 1.16, coverMX: 50, /* 2026-11-29 사용자: 모바일 첫 사진은 가운데 마당 부분만 잘라 크게(빨간 네모, 가로 17–83%) */ // 대표사진 가로/세로 (머리 배치용)
+    coverR: 1.778, coverM: "assets/img/modular-o-housing/cover-m.jpg", coverMR: 0.654, coverMX: 50, coverMVid: [-544, 380, 2400, 1350], // 2026-11-29 사용자: 모바일 첫 사진 = 가로 22.7–77% + 위 380px(소실점 따라 처마 연장 + 새 하늘) + 아래 바닥 270px (scratchpad mo-ext.py)
+    /* 2026-11-29 사용자: 모바일 첫 사진은 가운데 마당 부분만 잘라 크게(빨간 네모, 가로 17–83%) */ // 대표사진 가로/세로 (머리 배치용)
     thumb: "assets/img/modular-o-housing/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverCaption: "The courtyard under the bridges",
     summary:
@@ -1547,7 +1548,7 @@ const SITE = {
     "coverFull": true, // 핀 #215: 영상 대신 대표 사진이 첫 화면을 꽉 채워요 (예전 cover-film.mp4는 핀 #215로 뺌)
     "thumb": "assets/img/the-tree-house/cover.jpg", // 핀 #351·#352: 상세 대표사진 원본 그대로(자르지 않음, 카드가 넓으면 옆까지 보여요)
     "coverCaption": "Morning on the Soyang lake — a bloomed room on its birch, curtains open to the water",
-    "coverR": 1.2217, "coverMX": 74,
+    "coverR": 1.2217, "coverMX": 85, "coverM": "assets/img/the-tree-house/cover-m.jpg", "coverMR": 0.654, // 2026-11-29: 아래 호수 1400px 늘린 판(scratchpad th-ext.py), 가로는 cover로 잘림
     "summary": "A 3.6 × 2.4 m room hung on one living birch. Nothing stands on the ground: a split steel sleeve wraps the trunk, three tree bolts carry the whole room, and a helical flight lets the room climb its own tree, one turn per level. Every wall is a leaf on a hinge — a wall, an awning, a deck, a bridge, a stair or a ramp — so a few rooms on neighbouring trees join into a village without felling a tree or cutting a branch.",
     "sections": [
       {
@@ -2054,7 +2055,7 @@ const SITE = {
       [0.3, 1.33, 0.54, 0.09, 0.03, 0.66]
     ],
     cover: "assets/img/smart-pixel/cover-lane.jpg",
-    coverR: 0.914, // 대표사진 가로/세로 (머리 배치용)
+    coverR: 0.914, coverMR: 0.654, coverMX: 62, // 대표사진 가로/세로 (머리 배치용)
     coverCaption: "Eleven gates, seven lit lanes, one corridor, three rooms — one walk home from Daerim station",
     summary: "Daerim 2-dong has deep lanes that open straight into the dark, a market street edged by patchwork awnings, and corners that are left over. SMART PIXEL does not add lamps to them. It adds three of the oldest pieces of architecture, rebuilt from one lit column on a 2.5 m grid: a gate you pass through, a colonnade you walk along, a pavilion you stay in. Light is switched on only by the people who are there, and every piece bolts on and lifts out again.",
     sections: [
@@ -2295,7 +2296,7 @@ const SITE = {
     cover: "assets/img/campus-renovation/eng1-courtyard-winter.jpg",
     thumb: "assets/img/campus-renovation/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverCaption: "Engineering No.1 Courtyard in winter — the central park under snow",
-    coverR: 1.778,
+    coverR: 1.778, coverM: "assets/img/campus-renovation/cover-m.jpg", coverMR: 0.654, coverMX: 50, // 2026-11-29 사용자: 모바일 대표사진 비율 통일 0.654 (늘린 판 scratchpad gen-all.py)
     summary: "On SKKU's natural science campus, buildings that carry the university's history stand beside new ones that will make its future — but they do not meet. The proposal connects them through the corridor spaces between the engineering buildings: the scattered green spaces are gathered into one central park, a media facade turns the neglected streets into places to stop, and a bridge spans between the blocks so students can cross the whole campus on foot.",
     sections: [
       {
@@ -2527,7 +2528,7 @@ const SITE = {
     team: "3인 공동작품", // 핀 #184
     tools: "",
     cover: "assets/img/la-junita/aerial.jpg",
-    coverR: 1.577, // 대표사진 가로/세로 (머리 배치용)
+    coverR: 1.577, coverM: "assets/img/la-junita/cover-m.jpg", coverMR: 0.654, coverMX: 50, // 대표사진 가로/세로 (머리 배치용)
     coverCaption: "Aerial view — the masses stepping down toward the river",
     summary:
       "A home is more than a shelter; it is where life unfolds and memories are made. Designed for a family of four while welcoming guests with warmth and privacy, the house steps down a slope toward the river — open to natural light, with seamless passages between indoors and outdoors.",
@@ -2555,7 +2556,7 @@ const SITE = {
     team: "단독작품", // 핀 #186
     tools: "",
     cover: "assets/img/natural-palette/render-main.jpg", // 2026-11-24 사용자 요청: 렌더 메인샷을 대표사진으로
-    coverR: 1.1019, coverWide: true, coverFull: true, // 핀 #218: 화면 꽉 채움 // 핀 #198: 대표사진 크게 — 맨 위 화면 높이 가득(가로형 머리 배치)
+    coverR: 1.1019, coverM: "assets/img/natural-palette/cover-m.jpg", coverMR: 0.654, coverMX: 50, coverWide: true, coverFull: true, // 핀 #218: 화면 꽉 채움 // 핀 #198: 대표사진 크게 — 맨 위 화면 높이 가득(가로형 머리 배치)
     thumb: "assets/img/natural-palette/render-entrance.jpg", // 2026-11-24 사용자 요청: studio 카드 = 이게찐(입구 홀), 작품 페이지 대표 = 메인샷
     coverCaption: "The kindergarten across the lake, the forest behind",
     summary:
@@ -2623,7 +2624,7 @@ const SITE = {
     "tools": "",
     "cover": "assets/img/metaverse-church/cover.jpg",
     "coverCaption": "On the axis — the scattered modules close into one cross above the water",
-    "coverR": 1.778,
+    "coverR": 1.778, "coverM": "assets/img/metaverse-church/cover-m.jpg", "coverMR": 0.654, "coverMX": 50,
     "summary": "A church is a congregation, not a building. Moduleverse Church breaks the church into 15,137 one-person modules of 3 × 3 × 3 m and scatters them along an approach axis over the water. Off the axis they read as a cloud; only on the axis do they close into one cross, whose arm becomes a world-map plate where believers from every time zone meet. Every module carries an ID and a 1:1 digital twin, so the people on site and remote avatars share the same rooms in real time.",
     "sections": [
       {
@@ -2830,7 +2831,7 @@ const SITE = {
     team: "Team project",
     tools: "SketchUp · Climate Consultant · One Click LCA",
     cover: "assets/img/luminous-abode/night3.jpg",
-    coverR: 1.7778,
+    coverR: 1.7778, coverM: "assets/img/luminous-abode/cover-m.jpg", coverMR: 0.654, coverMX: 50,
     thumb: "assets/img/luminous-abode/boat_day.jpg",
     coverCaption: "Ten houses lit on the reservoir at night",
     summary: "Ten timber houses float in two staggered rows off the tip of Ilwol Park in Suwon, home to sixty students. Each 9 × 9 m house stands on a buoyant service hull held by four guide piles: two floors of rooms on a 3 m grid under a 20° hip roof. The roof does most of the work — a lantern brings the overcast sky into the middle of the house, 28 PV modules on four slopes make more power than the house uses, and 135 m² of roof fill a tank for the toilets. The climate, sun, air, energy, water and carbon below are rebuilt from the team's numbers, and most of them can be run.",
