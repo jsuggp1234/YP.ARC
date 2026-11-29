@@ -528,6 +528,7 @@ const SITE = {
     coverVideo: "assets/img/motorism/cover-hq.mp4", // 핀 #95 (원본 portfolio-source/대표사진 영상/모토리즘 영상.mp4)
     thumb: "assets/img/motorism/card-frame.jpg", // 카드 사진 = 대표 영상(card-loop.mp4)의 첫 장면이라 영상과 딱 맞아요
     coverR: 2.034,
+    coverMR: 1.14, coverMX: 18.7, // 2026-11-29 사용자: 모바일 첫 사진은 왼쪽 그릇 건물 부분만 잘라 크게(빨간 네모)
     coverPos: "28% 50%", // 잘려 보일 때 사진의 어느 부분을 보여줄지 (가로% 세로%) — 작을수록 사진이 오른쪽으로 밀려 왼쪽이 더 보여요
     coverCaption: "Stacked bowls on trumpet columns, from Yeonmujang-gil",
     summary:
