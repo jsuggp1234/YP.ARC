@@ -147,3 +147,9 @@ html[data-theme="dark"] .hdr .logo > .logo-yp { color: #6a6a6a !important; }
 @media (min-width: 761px) {
   .ml-lab .ml-r { max-width: none !important; width: 100% !important; }
 }
+
+/* 2026-11-30 사용자: 스크롤하면 위 메뉴 글자가 본문 글자와 겹쳐 보이던 것 → 메뉴 뒤에 바탕색 띠(다크 모드는 --bg 따라감).
+   작품 페이지(대표사진 위에 메뉴가 떠 있음)와 첫 화면은 빼요 */
+body:not([data-page="project"]):not([data-page="home"])::before { content: ""; position: fixed; left: 0; right: 0; top: 0; height: 52px; background: var(--bg); z-index: 59; pointer-events: none; }
+body[data-page="works"]:not(#_)::before { height: 68px; }
+body[data-page="works"] .m-vw { z-index: 61; }
