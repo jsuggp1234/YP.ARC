@@ -20,7 +20,7 @@
   const hdr = $("#hdr");
   if (hdr) {
     const cur = { works: "works", project: "works", projects: "works", lab: "lab", about: "info" }[PAGE] || "";
-    const items = [["works", "Works", "works.html"], ["lab", "Lab", "lab.html"], ["info", "Info", "about.html"], ["contact", "Contact", "#contact"]];
+    const items = [["works", "Studio", "works.html"], ["lab", "Lab", "lab.html"], ["info", "Info", "about.html"], ["contact", "Contact", "#contact"]];
     const nav = D.createElement("nav");
     nav.className = "m-nav"; nav.setAttribute("aria-label", "Main (mobile)");
     nav.innerHTML = items.map(([k, t, h]) => `<a href="${h}"${k === cur ? ' class="on" aria-current="page"' : ""}${k === "contact" ? " data-m-contact" : ""}>${t}</a>`).join("");

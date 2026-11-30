@@ -89,7 +89,7 @@
     BODY.insertAdjacentHTML("afterbegin", `
       <!-- v2 상단바 (docs/redesign-plan.md 1단계): 4칸 — 1 로고 · 2 다크 토글 · 3 Menu/Contact · 4 서울 시각 -->
       <header class="hdr g4" id="hdr">
-        <a class="logo" href="index.html" aria-label="${esc(SITE.name)} home">${roll(SITE.name)}</a>
+        <a class="logo" href="index.html" aria-label="${esc(SITE.name)} home">${roll("STUDIO & LAB")}<span class="logo-yp" aria-hidden="true">YP</span></a><!-- 2026-11-30 사용자: 로고는 STUDIO & LAB, 오른쪽에 작고 연한 회색 YP -->
         <div class="hdr-m"><div class="md-sw" role="group" aria-label="화면 밝기"><button type="button" data-m="light" aria-pressed="true">Light</button><button type="button" data-m="dark" aria-pressed="false">Dark</button></div><div class="dial" role="slider" tabindex="0" aria-label="Time travel — 점을 돌리면 시각이 바뀌어요. 누르면 라이트/다크 전환" aria-valuemin="-720" aria-valuemax="720" aria-valuenow="0"><svg viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25.5"/></svg><span class="dial-dot"></span></div></div>
         <nav class="hdr-n" aria-label="Main">
           <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">${roll("Menu")}</button>

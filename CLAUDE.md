@@ -209,3 +209,4 @@
 - 2026-11-30(사용자): 도메인 **theypstudio.com**(Cloudflare 구입, DNS only — A @ 185.199.108–111.153, CNAME www → jsuggp1234.github.io). GitHub Pages Custom domain 설정 → 저장소 루트 `CNAME` 파일(GitHub이 만든 커밋, 지우지 말기). 주소가 박힌 github.io 링크는 상대 경로로(lab/tide-sim/ko.html). bim-ai-sim(별도 저장소)은 jsuggp1234.github.io/bim-ai-sim 그대로.
 - 2026-11-30(사용자): UNFURL 모바일 대표사진은 가로 전체(배 끝까지) 보이게 — `th-ext.py`의 위 하늘을 1563px로 늘려 폭 그대로 0.654(`cover-m.jpg?v=2`, coverMX 50, 잘림 없음). 데스크톱은 새 `coverD`(데스크톱 전용 사진, site.js가 761px 이상에서 src 교체) = cover-m 아래쪽(원본 + 호수 520px) `cover-d.jpg`, object-position 50% 70%(site.css 끝)로 지붕과 물이 같이 보임.
 - 2026-11-30(사용자, 아이패드 캡처): SMART PIXEL 데스크톱·태블릿 대표사진 object-position 50% 100%(손에 든 휴대폰이 다 보이게, site.css 끝). 모바일은 원래 다 보임.
+- 2026-11-30(사용자): 상단 로고는 `STUDIO & LAB` + 오른쪽에 작고 연한 회색 `YP`(`.logo-yp`, site.js 로고 줄·mobile.css 끝). 상단 메뉴 Works → **Studio**(mobile.js items, 주소는 works.html 그대로). SITE.name(페이지 제목 등)은 그대로.
