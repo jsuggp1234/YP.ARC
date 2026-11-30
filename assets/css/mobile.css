@@ -133,3 +133,8 @@
 @media (min-width: 761px) {
   .ml-l { gap: 120px; }
 }
+
+/* 2026-11-30 사용자: 모바일 studio 세로 목록도 사진 사이 여백 넓게(14px → 56px) */
+@media (max-width: 760px) {
+  .ml-l { gap: 56px; }
+}
