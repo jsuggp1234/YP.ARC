@@ -46,7 +46,7 @@
     sec.className = "ml"; sec.setAttribute("aria-label", "Selected works");
     sec.innerHTML = `
       <header class="ml-hd">
-        <p class="ml-note">${esc(M.en || "Selected works")}</p>
+        <p class="ml-note" aria-hidden="true"></p><!-- 2026-11-30 사용자: 철학 문장 지움 -->
         <p class="ml-cat">Selected works<br><span class="num">(${pad(list.length)})</span></p>
       </header>
       <ol class="ml-l">${list.map((p, i) => `
