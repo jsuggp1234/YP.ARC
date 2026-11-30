@@ -3603,7 +3603,7 @@
   // 물 차오르는 평면 시뮬레이션: 여섯 장의 평면을 수위에 따라 겹쳐 보여요
   const simHtml = (sim) => `
     <div class="sim" data-sim>
-      <div class="media sim-view" style="aspect-ratio:${sim.r}" data-lenis-prevent tabindex="0" aria-label="Scroll over the plan to raise and lower the water">${sim.frames.map((f, i) => `<img src="${esc(f.src)}"${f.dry ? ` data-dry="${esc(f.dry)}"` : ""} alt="Plan at +${f.level} m" style="opacity:${i ? 0 : 1}" decoding="async">`).join("")}${sim.flood ? `<canvas class="sim-fl" aria-hidden="true"></canvas>` : ""}
+      <div class="media sim-view" style="aspect-ratio:${sim.r}" data-lenis-prevent tabindex="0" aria-label="Scroll over the plan to raise and lower the water">${sim.frames.map((f, i) => `<img src="${esc(f.src)}"${f.dry ? ` data-dry="${esc(f.dry)}"` : ""} alt="Plan at +${f.level} m" style="opacity:${i ? 0 : 1}" decoding="async">`).join("")}${sim.height || sim.flood ? `<canvas class="sim-fl" aria-hidden="true"></canvas>` : ""}
         <span class="sim-lv num">+${sim.frames[0].level.toFixed(2)} m</span></div>
       <div class="sim-ui">
         <button type="button" class="sim-play lnk" aria-pressed="false">Play tide</button>
@@ -3612,8 +3612,8 @@
             <g transform="translate(150 45)"><ellipse rx="36" ry="25" class="ck-w"/><circle r="19" class="ck-e"/><g class="ck-rot"><line y1="0" y2="-19" class="ck-t"/><circle cy="-19" r="3.2" class="ck-p"/></g><circle cx="58" r="5" class="ck-mo"/><text x="58" y="20" text-anchor="middle" class="ck-l">moon</text></g></svg>
           <span class="num"><b class="ck-d">06:00</b><span class="mid ck-s">low water</span></span>
         </div>
-        <input type="range" min="0" max="${sim.frames.length - 1}" step="0.01" value="0" aria-label="Water level">
-        <div class="sim-ticks num mid">${sim.frames.map((f) => `<span>+${f.level}</span>`).join("")}</div>
+        <input type="range" min="${sim.frames[0].level}" max="${sim.frames[sim.frames.length - 1].level}" step="0.01" value="${sim.frames[0].level}" aria-label="Water level, metres">
+        <div class="sim-ticks num mid">${sim.frames.map((f) => `<span style="left:${(((f.level - sim.frames[0].level) / (sim.frames[sim.frames.length - 1].level - sim.frames[0].level)) * 100).toFixed(2)}%">+${f.level}</span>`).join("")}</div>
       </div>
       <p class="sim-d"><b class="num"></b> <span class="mid"></span><br><span class="sim-t"></span></p>
       ${(sim.sections || []).map((q) => `<figure class="sim-sec"${q.w ? ` style="width:${q.w}"` : ""}>
@@ -4006,22 +4006,93 @@
       }));
     });
   };
+  // 2026-11-30 사용자(물이 차오를 때 오류가 많음) → 다시 만듦.
+  // 지형 높이 지도(sim.height: R·G = 16비트 '잠기는 수위' m, B = 255 파빌리온 / 100 늘 물인 수영장)를 GPU(WebGL)로 그려요.
+  // 수위 L 하나로 평면·단면·시계·설명이 모두 같이 움직이고, 물가는 화면 픽셀 기준 1px로 매끈하게, 깊을수록 물빛이 짙어져요.
+  // 바탕 평면은 한 장(물 없는 판)만 써서 배·선이 겹쳐 보이던 문제가 없어요. WebGL이 없으면 같은 계산을 CPU로 반 해상도에 그려요.
+  const tideGL = (canvas, img) => {
+    const gl = canvas.getContext("webgl", { premultipliedAlpha: false, antialias: false, preserveDrawingBuffer: true });
+    if (!gl) return null;
+    const vs = "attribute vec2 p;varying vec2 uv;void main(){uv=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}";
+    const fs = `precision highp float;varying vec2 uv;uniform sampler2D T;uniform vec2 S;uniform float L,px,lw;uniform vec3 C0,C1,E;
+      vec4 tx(vec2 i){return texture2D(T,(clamp(i,vec2(0.),S-1.)+.5)/S);}
+      float dec(vec4 c){return (c.r*65280.+c.g*255.)/65535.*20.-3.;}
+      vec2 mk(vec4 c){float k=c.b*255.;return vec2(step(200.,k),step(abs(k-100.),20.));}
+      void main(){
+        vec2 q=uv*S-.5,i=floor(q),f=q-i;
+        vec4 A=tx(i),B=tx(i+vec2(1.,0.)),C=tx(i+vec2(0.,1.)),D=tx(i+vec2(1.));
+        float a=dec(A),b=dec(B),c=dec(C),d=dec(D);
+        float h=mix(mix(a,b,f.x),mix(c,d,f.x),f.y);
+        vec2 g=vec2(mix(b-a,d-c,f.y),mix(c-a,d-b,f.x));
+        vec2 m=mix(mix(mk(A),mk(B),f.x),mix(mk(C),mk(D),f.x),f.y);
+        float pav=m.x,pool=m.y;
+        float dep=L-h,gs=max(length(g)*px,1e-4),s=dep/gs;
+        float wet=max(smoothstep(-.6,.6,s),pool)*(1.-pav);
+        vec3 w=mix(C0,C1,smoothstep(0.,1.6,max(dep,0.)));
+        vec3 col=mix(vec3(1.),w,wet);
+        float ln=(1.-smoothstep(lw*.5,lw*.5+1.,abs(s)))*(1.-pav)*(1.-pool)*step(length(g),1.5);
+        gl_FragColor=vec4(mix(col,E,ln*.85),1.);}`;
+    const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(o)); return o; };
+    const pr = gl.createProgram();
+    try { gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); } catch (e) { return null; }
+    gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
+    gl.useProgram(pr);
+    const bf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, bf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const ap = gl.getAttribLocation(pr, "p"); gl.enableVertexAttribArray(ap); gl.vertexAttribPointer(ap, 2, gl.FLOAT, false, 0, 0);
+    const tx = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, tx);
+    gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.pixelStorei(gl.UNPACK_COLORSPACE_CONVERSION_WEBGL, gl.NONE);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+    [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.NEAREST));
+    [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach((k) => gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE));
+    const U = (n) => gl.getUniformLocation(pr, n);
+    const iw = img.naturalWidth, ih = img.naturalHeight;
+    gl.uniform2f(U("S"), iw, ih); gl.uniform1i(U("T"), 0);
+    return (L, P) => {
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform1f(U("L"), L); gl.uniform1f(U("px"), iw / canvas.width); gl.uniform1f(U("lw"), P.lw);
+      gl.uniform3f(U("C0"), ...P.c0); gl.uniform3f(U("C1"), ...P.c1); gl.uniform3f(U("E"), ...P.e);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    };
+  };
+  // WebGL이 없을 때: 같은 셈을 CPU로 (높이 지도 해상도 그대로, 수위가 바뀔 때만)
+  const tideCPU = (canvas, img) => {
+    const w = img.naturalWidth, h = img.naturalHeight, c = document.createElement("canvas"); c.width = w; c.height = h;
+    const x0 = c.getContext("2d"); x0.drawImage(img, 0, 0); const raw = x0.getImageData(0, 0, w, h).data, n = w * h;
+    const H = new Float32Array(n), M = new Uint8Array(n), Gd = new Float32Array(n);
+    for (let i = 0; i < n; i++) { H[i] = ((raw[i * 4] * 256 + raw[i * 4 + 1]) / 65535) * 20 - 3; const b = raw[i * 4 + 2]; M[i] = b > 200 ? 2 : b > 60 && b < 140 ? 1 : 0; }
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) { const i = y * w + x; Gd[i] = Math.hypot((H[Math.min(i + 1, n - 1)] - H[Math.max(i - 1, 0)]) / 2, (H[Math.min(i + w, n - 1)] - H[Math.max(i - w, 0)]) / 2); }
+    canvas.width = w; canvas.height = h; const ctx = canvas.getContext("2d"), out = ctx.createImageData(w, h), d = out.data;
+    const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+    return (L, P) => {
+      for (let i = 0, o = 0; i < n; i++, o += 4) {
+        const dep = L - H[i], s = dep / Math.max(Gd[i], 1e-4), pav = M[i] === 2, pool = M[i] === 1;
+        const wet = pav ? 0 : pool ? 1 : sm(-0.6, 0.6, s), k = sm(0, 1.6, Math.max(dep, 0));
+        const ln = pav || pool || Gd[i] > 1.5 ? 0 : (1 - sm(P.lw * 0.5, P.lw * 0.5 + 1, Math.abs(s))) * 0.85;
+        for (let j = 0; j < 3; j++) { const wc = P.c0[j] + (P.c1[j] - P.c0[j]) * k, col = 1 + (wc - 1) * wet; d[o + j] = 255 * (col + (P.e[j] - col) * ln); }
+        d[o + 3] = 255;
+      }
+      ctx.putImageData(out, 0, 0);
+    };
+  };
   const simInit = (p) => {
     $$("[data-sim]").forEach((el, k) => {
-      const sim = p.sections.filter((x) => x.sim)[k].sim, F = sim.frames;
+      const sim = p.sections.filter((x) => x.sim)[k].sim, F = sim.frames, LV = F.map((f) => f.level);
+      const LO = LV[0], HI = LV[LV.length - 1], Z0 = (LO + HI) / 2, AMP = (HI - LO) / 2;
       const imgs = $$(".sim-view img", el), range = $("input", el), lv = $(".sim-lv", el), play = $(".sim-play", el);
       const db = $(".sim-d b", el), ds = $(".sim-d .mid", el), dt = $(".sim-t", el);
       const secs = [...$$(".sim-sec", el)].map((fig, j) => ({ w: $(".sim-w", fig), t: $(".sim-wl", fig), k: sim.sections[j].ticks, hi: $(".sim-hi", fig), hiTop: sim.sections[j].hiTop }));
-      // 부드럽게: 목표값(tv)을 향해 현재값(cv)이 따라가고, 두 장 사이는 S자 곡선으로 섞여요
-      let shown = -1, raf = 0, t0 = 0, playing = false, tv = 0, cv = 0, lastV = 0, dir = 1;
+      // 상태는 수위(m) 하나: 목표(tv)를 향해 지금 값(cv)이 따라가요
+      let shown = -1, raf = 0, t0 = 0, playing = false, tv = LO, cv = LO, lastL = LO, dir = 1, drawn = NaN, draw = null;
       // 작은 시계 + 지구 자전 (핀 #237): 간조 06:00 기준, 한 번의 조석 12 h 25 min 동안 지구는 달에 대해 반 바퀴 돌아요
       const ckH = $(".ck-h", el), ckM = $(".ck-m", el), ckR = $(".ck-rot", el), ckD = $(".ck-d", el), ckS = $(".ck-s", el);
-      const clock = (v) => {
+      const phaseOf = (L) => Math.acos(clamp((Z0 - L) / AMP, -1, 1)) / (Math.PI * 2); // 0(간조) … 0.5(만조)
+      const clock = (L) => {
         if (!ckH) return;
-        if (Math.abs(v - lastV) > 1e-4) dir = v > lastV ? 1 : -1;
-        lastV = v;
-        let ph = Math.acos(Math.max(-1, Math.min(1, 1 - (2 * v) / (F.length - 1)))) / (Math.PI * 2);
-        if (dir < 0) ph = 1 - ph;
+        if (Math.abs(L - lastL) > 1e-4) dir = L > lastL ? 1 : -1;
+        lastL = L;
+        let ph = phaseOf(L);
+        if (dir < 0 && ph > 0.001) ph = 1 - ph;
         const mins = ph * 745, tm = 360 + mins; // 06:00 + 경과 분
         const hh = Math.floor(tm / 60) % 24, mm = Math.floor(tm % 60);
         ckH.setAttribute("transform", `rotate(${((tm / 60) % 12) * 30})`);
@@ -4031,49 +4102,41 @@
         const e = Math.round(mins), lab = ph < 0.04 || ph > 0.96 ? "low water" : Math.abs(ph - 0.5) < 0.04 ? "high water" : ph < 0.5 ? "flood" : "ebb";
         ckS.textContent = `${lab} · LW + ${Math.floor(e / 60)} h ${String(e % 60).padStart(2, "0")}`;
       };
-      const ease = (x) => x * x * (3 - 2 * x);
-      // 핀 #83: 물이 차오르는 순서 지도(flood)가 있으면 물을 캔버스로 직접 그려, 물가가 실제로 번져 나가요. 평면은 물 없는 판(dry)끼리 겹쳐요
-      const fl = sim.flood && $(".sim-fl", el); let FT = null, FG = null, NB = null, fctx = null, fimg = null, fw = 0, fh = 0, lastFv = -1;
-      const TINT = sim.tint || [198, 208, 218], EDGE = sim.edge || [70, 86, 98];
-      const flDraw = (v) => {
-        if (!FT || Math.abs(v - lastFv) < 0.002) return; lastFv = v;
-        const d = fimg.data, tv = v * 48 + 1, n = fw * fh;
-        for (let i = 0, o = 0; i < n; i++, o += 4) {
-          const t = FT[i]; let a, e;
-          if (t <= 0) { a = 1; e = 0; } else if (t >= 254) { a = 0; e = 0; const j = NB[i]; if (j >= 0) { const zj = (tv - FT[j]) / FG[j]; e = zj > 1 ? 1 : zj < -1 ? 0 : (zj + 1) / 2; } } else { const g = FG[i], z = (tv - t) / g; a = z > 1 ? 1 : z < -1 ? 0 : (z + 1) / 2; e = z > 1.6 || z < -1.6 ? 0 : 1 - Math.abs(z) / 1.6; }
-          const r = 255 - (255 - TINT[0]) * a, gg = 255 - (255 - TINT[1]) * a, b = 255 - (255 - TINT[2]) * a;
-          d[o] = r + (EDGE[0] - r) * e; d[o + 1] = gg + (EDGE[1] - gg) * e; d[o + 2] = b + (EDGE[2] - b) * e; d[o + 3] = 255;
-        }
-        fctx.putImageData(fimg, 0, 0);
+      // 물빛: 다크 모드에선 그림이 뒤집히니 같은 색을 그대로 써요 (곱하기 합성)
+      const PAL = { c0: [0.8, 0.84, 0.87], c1: [0.68, 0.74, 0.78], e: [0.27, 0.33, 0.38], lw: 1.2 };
+      const fl = (sim.height || sim.flood) && $(".sim-fl", el), view = $(".sim-view", el);
+      const fit = () => {
+        if (!fl || !draw || !draw.gl) return;
+        const r = view.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const W = Math.max(2, Math.round(r.width * dpr)), Hh = Math.max(2, Math.round(r.height * dpr));
+        if (fl.width !== W || fl.height !== Hh) { fl.width = W; fl.height = Hh; PAL.lw = 1.1 * dpr; drawn = NaN; }
       };
-      if (fl) {
-        const im = new Image(); im.src = sim.flood;
+      const paint = (L) => { if (draw && !(Math.abs(L - drawn) <= 0.0004)) { draw(L, PAL); drawn = L; } };
+      if (fl && sim.height) {
+        const im = new Image(); im.src = sim.height;
         im.decode().then(() => {
-          fw = im.naturalWidth; fh = im.naturalHeight; fl.width = fw; fl.height = fh;
-          fctx = fl.getContext("2d"); fctx.drawImage(im, 0, 0); const raw = fctx.getImageData(0, 0, fw, fh).data, n = fw * fh;
-          FT = new Float32Array(n); for (let i = 0; i < n; i++) { const r0 = raw[i * 4]; FT[i] = r0 < 254 ? r0 + raw[i * 4 + 1] / 256 : r0; } // G = 소수 부분(2026-11-26, 매끈한 물가선)
-          // 계단 없애기: 단계 값끼리만 살짝 흐리고, 물가 폭(픽셀 1.3칸)이 어디서나 같게 기울기를 구해요
-          const T2 = new Float32Array(FT); for (let p = 0; p < 2; p++) for (let y = 1; y < fh - 1; y++) for (let x = 1; x < fw - 1; x++) { const i = y * fw + x; if (FT[i] <= 0 || FT[i] >= 254) continue; let s2 = 0, c = 0; for (const j of [i - 1, i + 1, i - fw, i + fw, i]) if (FT[j] > 0 && FT[j] < 254) { s2 += T2[j]; c++; } T2[i] = s2 / c; }
-          FG = new Float32Array(n); for (let y = 0; y < fh; y++) for (let x = 0; x < fw; x++) { const i = y * fw + x, tx = (T2[Math.min(i + 1, n - 1)] - T2[Math.max(i - 1, 0)]) / 2, ty = (T2[Math.min(i + fw, n - 1)] - T2[Math.max(i - fw, 0)]) / 2; FG[i] = Math.max(0.35, Math.min(8, Math.hypot(tx, ty))) * 1.3; }
-          FT = T2; fimg = fctx.createImageData(fw, fh);
-          // 2026-11-26 사용자: 물이 다 차도 남은 땅 둘레에 물가선 — 끝까지 마르는 땅(255)이 차오르는 칸과 닿는 곳(2칸 폭)에, 그 칸이 물에 잠기면 선을 그려요. 파빌리온(254) 둘레는 빼요
-          NB = new Int32Array(n).fill(-1);
-          for (let y = 2; y < fh - 2; y++) for (let x = 2; x < fw - 2; x++) {
-            const i = y * fw + x; if (raw[i * 4] < 255) continue; let best = -1, bt = -1;
-            for (let dy = -2; dy <= 2; dy++) for (let dx = -2; dx <= 2; dx++) { if (dx * dx + dy * dy > 5) continue; const j = i + dy * fw + dx, tj = raw[j * 4]; if (tj > 0 && tj < 254 && FT[j] > bt) { bt = FT[j]; best = j; } }
-            NB[i] = best;
-          }
-          imgs.forEach((x) => { if (x.dataset.dry) x.src = x.dataset.dry; });
-          el.classList.add("fl-on"); lastFv = -1; set(cv);
+          let g = tideGL(fl, im);
+          if (g) g.gl = true; else { g = tideCPU(fl, im); }
+          draw = g;
+          // 바탕은 물 없는 평면 한 장만 (여러 장을 겹치면 배·선이 겹쳐 보였어요)
+          const base = F[0].dry || F[0].src;
+          imgs.forEach((x, j) => { if (j === 0) x.src = base; else x.remove(); });
+          imgs.length = 1; imgs[0].style.opacity = 1;
+          el.classList.add("fl-on"); fit(); drawn = NaN; set(cv);
+          if (draw.gl && "ResizeObserver" in window) new ResizeObserver(() => { fit(); paint(cv); }).observe(view);
         }).catch(() => {});
       }
-      const set = (v) => {
-        const i = Math.min(F.length - 2, Math.floor(v)), f = v - i, g = ease(f);
-        flDraw(v);
-        imgs.forEach((im, j) => { im.style.opacity = j === i ? 1 : j === i + 1 ? g : 0; });
-        const L = F[i].level + (F[i + 1].level - F[i].level) * f;
+      const stageAt = (L) => { let n = 0; while (n < LV.length - 1 && L >= LV[n + 1] - 0.005) n++; return n; };
+      const set = (L) => {
+        paint(L);
+        if (!draw) {
+          // 높이 지도가 아직 없을 때: 예전처럼 평면 그림을 수위 사이에서 섞어요
+          let i = 0; while (i < LV.length - 2 && L > LV[i + 1]) i++;
+          const f = clamp((L - LV[i]) / (LV[i + 1] - LV[i]), 0, 1), g = f * f * (3 - 2 * f);
+          imgs.forEach((im, j) => { im.style.opacity = j === i ? 1 : j === i + 1 ? g : 0; });
+        }
         lv.textContent = "+" + L.toFixed(2) + " m";
-        clock(v);
+        clock(L);
         // 단면들: 같은 수위의 물선을 그림 속 높이 눈금(ticks: [m, 위에서부터 비율])에 맞춰 올려요
         secs.forEach(({ w, t, k, hi, hiTop }) => {
           const yAt = (h) => {
@@ -4085,23 +4148,19 @@
           t.style.top = y.toFixed(2) + "%"; t.textContent = "+" + L.toFixed(2) + " m";
           w.style.top = y.toFixed(2) + "%";
           if (hi) {
-            // 만조 그림(설계자가 그린 물)을 지금 수위 아래만 보이게 잘라 붙여요. 만조선 위로는 같은 물빛을 더해요.
             const yh = yAt(Math.min(L, hiTop));
             hi.style.clipPath = `inset(${yh.toFixed(2)}% 0 0 0)`;
             w.style.bottom = (100 - (L > hiTop ? yAt(hiTop) : y)).toFixed(2) + "%";
           }
         });
-        const n = Math.round(v);
-        if (n !== shown) {
-          shown = n; el.classList.add("chg");
-          setTimeout(() => { db.textContent = "+" + F[n].level + " m"; ds.textContent = F[n].share; dt.textContent = F[n].d; el.classList.remove("chg"); }, 180);
-        }
+        // 설명: 지금 수위가 지나온 마지막 단계 (깜빡임 없이 바로 바꿔요)
+        const n = stageAt(L);
+        if (n !== shown) { shown = n; db.textContent = "+" + F[n].level + " m"; ds.textContent = F[n].share; dt.textContent = F[n].d; }
       };
       const PERIOD = 22000; // 한 번의 밀물·썰물을 22초로
       const loop = (now) => {
-        if (playing) { const ph = ((now - t0) / PERIOD) % 1; tv = (1 - Math.cos(ph * Math.PI * 2)) / 2 * (F.length - 1); range.value = tv; }
-        cv += (tv - cv) * (playing ? 0.25 : 0.075);
-        if (Math.abs(tv - cv) < 0.0005) cv = tv;
+        if (playing) { const ph = ((now - t0) / PERIOD) % 1; tv = Z0 - AMP * Math.cos(ph * Math.PI * 2); range.value = tv; dir = ph < 0.5 ? 1 : -1; cv = tv; }
+        else { cv += (tv - cv) * 0.12; if (Math.abs(tv - cv) < 0.001) cv = tv; }
         set(cv);
         raf = playing || cv !== tv ? requestAnimationFrame(loop) : 0;
       };
@@ -4109,19 +4168,22 @@
       const stop = () => { playing = false; play.textContent = "Play tide"; play.setAttribute("aria-pressed", "false"); };
       range.addEventListener("input", () => { stop(); tv = +range.value; kick(); });
       // 평면 위에서 휠을 굴리면 물이 오르내려요 (맨 아래·맨 위에 닿으면 페이지가 다시 움직여요)
-      const view = $(".sim-view", el), MAX = F.length - 1;
       view.addEventListener("wheel", (e) => {
         const d = (Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * (e.deltaMode === 1 ? 33 : 1);
-        const next = Math.min(MAX, Math.max(0, tv + (d / 100) * 0.18));
-        if (next === tv && (tv === 0 || tv === MAX)) return;
+        const next = clamp(tv + (d / 100) * 0.25, LO, HI);
+        if (next === tv && (tv === LO || tv === HI)) return;
         e.preventDefault(); stop(); tv = next; range.value = tv; kick();
       }, { passive: false });
+      view.addEventListener("keydown", (e) => {
+        const s = e.key === "ArrowUp" || e.key === "ArrowRight" ? 1 : e.key === "ArrowDown" || e.key === "ArrowLeft" ? -1 : 0;
+        if (!s) return; e.preventDefault(); stop(); tv = clamp(tv + s * (e.shiftKey ? 1 : 0.1), LO, HI); range.value = tv; kick();
+      });
       play.addEventListener("click", () => {
         if (playing) return stop();
-        const ph = Math.acos(1 - (2 * cv) / (F.length - 1)) / (Math.PI * 2);
+        let ph = phaseOf(cv); if (dir < 0) ph = 1 - ph;
         t0 = performance.now() - ph * PERIOD; playing = true; play.textContent = "Pause"; play.setAttribute("aria-pressed", "true"); kick();
       });
-      set(0);
+      set(LO);
     });
   };
 
