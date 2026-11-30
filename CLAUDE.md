@@ -215,3 +215,4 @@
 - 2026-11-30(사용자): 데스크톱 Lab 목록(`.ml-lab .ml-r`) 줄·선을 화면 폭 끝까지(예전 max-width 749px 풀기, mobile.css 끝). 모바일은 원래 끝까지.
 - 2026-11-30(사용자): Info(about)에서 Profile의 Status(졸업예정) 줄, Experience 섹션, Design Studio 섹션·GPA 줄을 뺌(site.js 렌더에서만 지움, data.js의 SITE.status·CV.experience·CV.studios·CV.gpa는 남김).
 - 2026-11-30(사용자): 스크롤하면 위 메뉴 글자가 본문과 겹치던 것 → 메뉴 뒤 바탕색 띠 `body::before`(fixed, var(--bg), z 59, 높이 52px · studio는 보기 아이콘까지 68px). 작품 페이지·첫 화면은 제외(mobile.css 끝).
+- 2026-11-30(사용자): Info 자격증에서 자동차운전면허 1종 보통 줄 뺌(data.js에서 주석 처리).
