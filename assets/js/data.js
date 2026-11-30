@@ -1546,7 +1546,7 @@ const SITE = {
     "coverFull": true, // 핀 #215: 영상 대신 대표 사진이 첫 화면을 꽉 채워요 (예전 cover-film.mp4는 핀 #215로 뺌)
     "thumb": "assets/img/the-tree-house/cover.jpg", // 핀 #351·#352: 상세 대표사진 원본 그대로(자르지 않음, 카드가 넓으면 옆까지 보여요)
     "coverCaption": "Morning on the Soyang lake — a bloomed room on its birch, curtains open to the water",
-    "coverR": 1.2217, "coverMX": 92, "coverM": "assets/img/the-tree-house/cover-m.jpg", "coverMR": 0.654, // 2026-11-29 3차: 위 하늘 600px(나무 꼭대기는 비 안개 속으로 사라지게) + 아래 호수 520px(scratchpad th-ext.py), 가로는 cover로 잘림
+    "coverR": 1.2217, "coverMX": 50, "coverM": "assets/img/the-tree-house/cover-m.jpg?v=2", "coverMR": 0.654, "coverD": "assets/img/the-tree-house/cover-d.jpg", // 2026-11-30 사용자: 데스크톱은 아래 호수 520px 늘린 판(cover-m 아래쪽)으로 물이 잘 보이게. 가로 전체(배 끝까지) 보이게 하늘 1563px로 늘려 폭 그대로 0.654 — 잘림 없음. 예전: 2026-11-29 3차: 위 하늘 600px(나무 꼭대기는 비 안개 속으로 사라지게) + 아래 호수 520px(scratchpad th-ext.py), 가로는 cover로 잘림
     "summary": "A 3.6 × 2.4 m room hung on one living birch. Nothing stands on the ground: a split steel sleeve wraps the trunk, three tree bolts carry the whole room, and a helical flight lets the room climb its own tree, one turn per level. Every wall is a leaf on a hinge — a wall, an awning, a deck, a bridge, a stair or a ramp — so a few rooms on neighbouring trees join into a village without felling a tree or cutting a branch.",
     "sections": [
       {

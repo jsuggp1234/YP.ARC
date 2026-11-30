@@ -4314,6 +4314,7 @@
         };
         imgs.forEach((im, i) => { im.classList.add("zm-ok"); im.addEventListener("click", (e) => { e.preventDefault(); e.stopPropagation(); open(i); }); });
       })();
+      if (p.coverD && !matchMedia("(max-width: 760px)").matches) { const ci = $(".cx-hd .cx-cv .media > img"); if (ci) { ci.removeAttribute("srcset"); ci.src = p.coverD; ci.loading = "eager"; } } // 2026-11-30: 데스크톱 전용 대표사진(아래 물을 늘린 판)
       if (p.coverM && matchMedia("(max-width: 760px)").matches) { const ci = $(".cx-hd .cx-cv .media > img"); if (ci) { ci.removeAttribute("srcset"); ci.src = p.coverM; ci.loading = "eager"; } } // 2026-11-29: 모바일 전용 대표사진(하늘 늘린 판)
       // 2026-11-29 사용자: 대표 영상은 버튼 없이 저절로 반복 재생. 사진과 같은 자리에 딱 맞춰 겹치고, 재생이 시작되면 서서히 나타나요.
       // 모바일 전용 사진(coverM, 하늘을 늘린 판)일 때는 coverMVid = 그 사진 픽셀 좌표에서 원래 사진(=영상 화면)이 놓인 자리 [x, y, 폭, 높이]
