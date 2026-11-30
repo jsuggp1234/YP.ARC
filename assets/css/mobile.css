@@ -142,3 +142,8 @@
 /* 2026-11-30 사용자: 로고 STUDIO & LAB 오른쪽에 작고 연한 회색 YP */
 html .hdr .logo > .logo-yp { display: inline-block !important; margin-left: .6em; font-size: .8em; font-weight: 400; letter-spacing: .04em; color: #9a9a9a !important; opacity: 1 !important; vertical-align: baseline; }
 html[data-theme="dark"] .hdr .logo > .logo-yp { color: #6a6a6a !important; }
+
+/* 2026-11-30 사용자: 데스크톱 Lab 목록 줄·선을 화면 폭 끝까지(설명 줄·Lab (02)와 같은 좌우 끝) */
+@media (min-width: 761px) {
+  .ml-lab .ml-r { max-width: none !important; width: 100% !important; }
+}
