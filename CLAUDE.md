@@ -206,3 +206,4 @@
 - 2026-11-29(사용자): PRND 단면 A–A(`motorism/detail-section-aa.jpg`) 아래층 차가 기둥 단면 위로 그려져 있던 것 → 기둥 실루엣 안을 952px 위 층의 같은 기둥으로 덮어 차가 단면 뒤로 감(위층 이 줄의 반투명 흰 막은 α 0.29 역산으로 걷어냄). scratchpad `car-behind.py`, 원본 scratchpad `bak/`.
 - 2026-11-29(사용자): 데스크톱 studio 목록 사진 사이 120px(mobile.css 끝), 2026-11-30 모바일도 56px. Tim(team) Work 데스크톱 대표사진 object-position 50% 100%(바닥·사람·진입부, site.css 끝).
 - 2026-11-29(사용자: PRND 영상 안 나옴): 영상 5개(RE:TIDE·PRND·Tim(team) Work·Modular O′·Share ho'US'e) 모두 자동 재생. PRND cover-hq.mp4를 SAR 1:1·level 4.1·faststart로 다시 인코딩(`?v=2`), 자동 재생이 막히면 준비될 때·첫 터치·스크롤·탭 복귀 때 다시 재생(site.js `kick`).
+- 2026-11-30(사용자): 도메인 **theypstudio.com**(Cloudflare 구입, DNS only — A @ 185.199.108–111.153, CNAME www → jsuggp1234.github.io). GitHub Pages Custom domain 설정 → 저장소 루트 `CNAME` 파일(GitHub이 만든 커밋, 지우지 말기). 주소가 박힌 github.io 링크는 상대 경로로(lab/tide-sim/ko.html). bim-ai-sim(별도 저장소)은 jsuggp1234.github.io/bim-ai-sim 그대로.
