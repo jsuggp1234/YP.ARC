@@ -2122,7 +2122,7 @@
               <div><dt>Birth</dt><dd class="num">${esc(SITE.birth)}</dd></div>
               <div><dt>Based</dt><dd>${esc(SITE.based)}</dd></div>
               <div><dt>Focus</dt><dd>${esc([...new Set(PROJECTS.map((p) => p.type))].join(", "))}</dd></div>
-              <div><dt>Status</dt><dd>${esc(SITE.status)}</dd></div>
+              
               <div><dt>Language</dt><dd>${esc(CV.languages.join(", "))}</dd></div>
             </dl>
             <a class="lnk" href="about.html">Full profile →</a>
@@ -4511,19 +4511,19 @@
             <dl class="facts mono">
               <div><dt>Birth</dt><dd class="num">${esc(SITE.birth)}</dd></div>
               <div><dt>Based</dt><dd>${esc(SITE.based)}</dd></div>
-              <div><dt>Status</dt><dd>${esc(SITE.status)}</dd></div>
+              
               <div><dt>Email</dt><dd><a class="lnk" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
               ${SITE.links.map((l) => `<div><dt>${esc(l.label)}</dt><dd><a class="lnk" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.href.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@"))}</a></dd></div>`).join("")}
               <div><dt>Language</dt><dd>${esc(CV.languages.join(", "))}</dd></div>
             </dl>
             ${sec("Education", CV.education)}
-            ${sec("Experience", CV.experience)}
+            
             <section class="cv-sec" data-reveal><h2 class="mono mid">Awards</h2><ul>${CV.awards.map(([t, c, prize, w]) => `<li><span class="mono">${esc(t)}</span><span>${esc(c)} <b class="prize">${esc(prize)}</b> <span class="aw-w">${esc(w)}</span></span></li>`).join("")}</ul></section>
             ${sec("Activities", CV.activities)}
             ${sec("Certification", CV.certification)}
             ${sec("Course", CV.courses)}
-            ${sec("Design Studio", CV.studios)}
-            ${CV.gpa ? `<p class="cv-gpa mid">GPA ${esc(CV.gpa)}</p>` : ""}
+            
+            
             ${sec("Military", CV.military)}
             </div>
             </section>
@@ -4587,18 +4587,18 @@
             <dl class="facts mono">
               <div><dt>Birth</dt><dd class="num">${esc(SITE.birth)}</dd></div>
               <div><dt>Based</dt><dd>${esc(SITE.based)}</dd></div>
-              <div><dt>Status</dt><dd>${esc(SITE.status)}</dd></div>
+              
               <div><dt>Email</dt><dd><a class="lnk" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
               ${SITE.links.map((l) => `<div><dt>${esc(l.label)}</dt><dd><a class="lnk" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.href.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@"))}</a></dd></div>`).join("")}
               <div><dt>Language</dt><dd>${esc(CV.languages.join(", "))}</dd></div>
             </dl>
             ${sec("Education", CV.education)}
-            ${sec("Experience", CV.experience)}
+            
             <section class="cv-sec" data-reveal><h2 class="mono mid">Awards</h2><ul>${CV.awards.map(([t, c, prize, w]) => `<li><span class="mono">${esc(t)}</span><span>${esc(c)} <b class="prize">${esc(prize)}</b> <span class="aw-w">${esc(w)}</span></span></li>`).join("")}</ul></section>
             ${sec("Activities", CV.activities)}
             ${sec("Certification", CV.certification)}
             ${sec("Course", CV.courses)}
-            ${sec("Design Studio", CV.studios)}
+            
             ${sec("Military", CV.military)}
           </div>
         </section>
@@ -4689,18 +4689,18 @@
             <dl class="facts mono">
               <div><dt>Birth</dt><dd class="num">${esc(SITE.birth)}</dd></div>
               <div><dt>Based</dt><dd>${esc(SITE.based)}</dd></div>
-              <div><dt>Status</dt><dd>${esc(SITE.status)}</dd></div>
+              
               <div><dt>Email</dt><dd><a class="lnk" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></dd></div>
               ${SITE.links.map((l) => `<div><dt>${esc(l.label)}</dt><dd><a class="lnk" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.href.replace(/^https?:\/\/(www\.)?instagram\.com\//, "@"))}</a></dd></div>`).join("")}
               <div><dt>Language</dt><dd>${esc(CV.languages.join(", "))}</dd></div>
             </dl>
             ${sec("Education", CV.education)}
-            ${sec("Experience", CV.experience)}
+            
             <section class="cv-sec" data-reveal><h2 class="mono mid">Awards</h2><ul>${CV.awards.map(([t, c, prize, w]) => `<li><span class="mono">${esc(t)}</span><span>${esc(c)} <b class="prize">${esc(prize)}</b> <span class="aw-w">${esc(w)}</span></span></li>`).join("")}</ul></section>
             ${sec("Activities", CV.activities)}
             ${sec("Certification", CV.certification)}
             ${sec("Course", CV.courses)}
-            ${sec("Design Studio", CV.studios)}
+            
             <section class="cv-sec" data-reveal><h2 class="mono mid">Skills</h2><ul class="sk">${CV.skills.map(([t, n]) => `<li><span>${esc(t)}</span><span class="sk-bar" role="img" aria-label="${n} / 5">${[1, 2, 3, 4, 5].map((k) => `<i class="${k <= n ? "on" : ""}"></i>`).join("")}</span><span class="mid num">${n}/5</span></li>`).join("")}</ul></section>
             ${sec("Military", CV.military)}
             <section class="cv-sec" data-reveal><h2 class="mono mid">Works</h2><ul>${PROJECTS.map((p, i) => `<li><span class="mono">${p.year}</span><a class="lnk" href="project.html#${p.slug}">${esc(p.title)} — ${esc(p.titleKo)}</a></li>`).join("")}</ul></section>
