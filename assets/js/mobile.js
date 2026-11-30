@@ -61,7 +61,7 @@
     // 그 상태에서 View project를 누르면 작품으로 들어가고, 사진의 다른 곳을 누르면 닫혀요. 다른 사진을 누르면 그쪽으로 옮겨 가요.
     sec.addEventListener("click", (e) => {
       const it = e.target.closest(".ml-it"); if (!it) return;
-      if (it.classList.contains("ov") && e.target.closest(".ml-go")) return; // 들어가기
+      if (it.classList.contains("ov")) return; // 2026-11-30 사용자: 덮개가 열린 사진은 화살표뿐 아니라 어디를 한 번 더 눌러도 들어가기
       e.preventDefault();
       const was = it.classList.contains("ov");
       $$(".ml-it.ov", sec).forEach((x) => x.classList.remove("ov"));

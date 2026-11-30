@@ -210,3 +210,4 @@
 - 2026-11-30(사용자): UNFURL 모바일 대표사진은 가로 전체(배 끝까지) 보이게 — `th-ext.py`의 위 하늘을 1563px로 늘려 폭 그대로 0.654(`cover-m.jpg?v=2`, coverMX 50, 잘림 없음). 데스크톱은 새 `coverD`(데스크톱 전용 사진, site.js가 761px 이상에서 src 교체) = cover-m 아래쪽(원본 + 호수 520px) `cover-d.jpg`, object-position 50% 70%(site.css 끝)로 지붕과 물이 같이 보임.
 - 2026-11-30(사용자, 아이패드 캡처): SMART PIXEL 데스크톱·태블릿 대표사진 object-position 50% 100%(손에 든 휴대폰이 다 보이게, site.css 끝). 모바일은 원래 다 보임.
 - 2026-11-30(사용자): 상단 로고는 `STUDIO & LAB` + 오른쪽에 작고 연한 회색 `YP`(`.logo-yp`, site.js 로고 줄·mobile.css 끝). 상단 메뉴 Works → **Studio**(mobile.js items, 주소는 works.html 그대로). SITE.name(페이지 제목 등)은 그대로.
+- 2026-11-30(사용자): studio 세로 목록 — 덮개가 열린 사진은 화살표뿐 아니라 덮개 아무 데나 한 번 더 누르면 작품으로 들어가요(mobile.js 클릭 처리). 다른 사진·바깥을 누르면 닫힘은 그대로.
